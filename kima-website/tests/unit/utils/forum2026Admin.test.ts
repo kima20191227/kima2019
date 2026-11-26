@@ -185,6 +185,8 @@ describe('forumDayCounts', () => {
       // 구 형식 — 8·9일 숙박, 8·9·10일 식사로 보정
       { paymentStatus: 'PENDING', ...stay({ needsLodging: true, needsMeals: true }) },
       { paymentStatus: 'CANCELLED', ...stay({ lodgingDays: ['2026-12-08'], mealDays: ['2026-12-08'] }) },
+      // 환불 건도 취소와 같이 인원에서 제외된다
+      { paymentStatus: 'REFUNDED', ...stay({ attendDays: ['2026-12-08'], lodgingDays: ['2026-12-08'], mealDays: ['2026-12-08'] }) },
     ])
     expect(counts.map(({ value, attend, lodging, meals }) => ({ value, attend, lodging, meals }))).toEqual([
       { value: '2026-12-08', attend: 2, lodging: 2, meals: 2 },

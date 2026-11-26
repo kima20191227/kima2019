@@ -79,7 +79,7 @@ export const forum2026RegisterSchema = z.object({
   }
 })
 
-export const FORUM_PAYMENT_STATUSES = ['PENDING', 'CONFIRMED', 'CANCELLED'] as const
+export const FORUM_PAYMENT_STATUSES = ['PENDING', 'CONFIRMED', 'CANCELLED', 'REFUNDED'] as const
 
 export const forum2026AdminUpdateSchema = z.object({
   paymentStatus: z.enum(FORUM_PAYMENT_STATUSES, { message: '올바른 입금 상태를 선택해주세요' }),

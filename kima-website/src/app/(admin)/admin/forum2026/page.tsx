@@ -16,6 +16,7 @@ import {
   FORUM_EXPORT_COLUMNS,
   FORUM_STATUS_LABELS,
   hasForumAdminSearch,
+  isForumInactive,
   normalizePhone,
   parseForumAdminFilters,
 } from '@/lib/forum2026Admin'
@@ -31,6 +32,7 @@ const STATUS_BADGE: Record<ForumPaymentStatus, string> = {
   PENDING: 'bg-amber-100 text-amber-800 ring-amber-300',
   CONFIRMED: 'bg-green-100 text-green-800 ring-green-300',
   CANCELLED: 'bg-gray-100 text-gray-600 ring-gray-300',
+  REFUNDED: 'bg-purple-100 text-purple-800 ring-purple-300',
 }
 
 const FIELD = 'text-sm border border-gray-200 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#1B3A6B]'
@@ -142,7 +144,7 @@ export default async function AdminForum2026Page({ searchParams }: PageProps) {
         </div>
         <div className="lg:ml-auto overflow-x-auto">
           <table className="text-xs">
-            <caption className="text-left text-[11px] text-gray-400 pb-1">취소 제외 · 숙박은 그날 밤 기준</caption>
+            <caption className="text-left text-[11px] text-gray-400 pb-1">취소·환불 제외 · 숙박은 그날 밤 기준</caption>
             <thead className="text-gray-500">
               <tr>
                 <th className="pr-4 py-0.5 text-left font-medium">일자</th>
@@ -249,7 +251,7 @@ export default async function AdminForum2026Page({ searchParams }: PageProps) {
           </div>
           <ul className="divide-y divide-gray-100">
             {rows.map((r) => {
-              const isCancelled = r.paymentStatus === 'CANCELLED'
+              const isCancelled = isForumInactive(r.paymentStatus)
               const isDuplicate = duplicatePhones.has(normalizePhone(r.phone))
               return (
                 <li key={r.id}>

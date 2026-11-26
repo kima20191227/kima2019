@@ -8,6 +8,7 @@ const STATUS_OPTIONS: { value: ForumPaymentStatus; label: string }[] = [
   { value: 'PENDING', label: '입금대기' },
   { value: 'CONFIRMED', label: '입금확인' },
   { value: 'CANCELLED', label: '취소' },
+  { value: 'REFUNDED', label: '환불' },
 ]
 
 interface ForumRegistrationStatusFormProps {

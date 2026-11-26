@@ -19,6 +19,12 @@ export const FORUM_STATUS_LABELS: Record<ForumPaymentStatus, string> = {
   PENDING: '입금대기',
   CONFIRMED: '입금확인',
   CANCELLED: '취소',
+  REFUNDED: '환불',
+}
+
+/** 인원 집계에서 빠지는 상태 (취소·환불) */
+export function isForumInactive(status: ForumPaymentStatus) {
+  return status === 'CANCELLED' || status === 'REFUNDED'
 }
 
 type RawSearchParams = Record<string, string | string[] | undefined>
@@ -178,10 +184,10 @@ export function findDuplicatePhones(rows: Pick<ForumRegistration, 'phone'>[]) {
   return new Set([...counts].filter(([, n]) => n > 1).map(([key]) => key))
 }
 
-/** 일자별 참석·숙박(그날 밤)·식사 인원 (취소 제외). 숙박 없는 날(마지막 날)은 lodging: null */
+/** 일자별 참석·숙박(그날 밤)·식사 인원 (취소·환불 제외). 숙박 없는 날(마지막 날)은 lodging: null */
 export function forumDayCounts(rows: (Pick<ForumRegistration, 'paymentStatus'> & ForumStayFields)[]) {
   const active = rows
-    .filter((r) => r.paymentStatus !== 'CANCELLED')
+    .filter((r) => !isForumInactive(r.paymentStatus))
     .map((r) => ({ attendDays: r.attendDays, ...getForumStay(r) }))
   return FORUM_DAYS.map((d) => ({
     value: d.value,
