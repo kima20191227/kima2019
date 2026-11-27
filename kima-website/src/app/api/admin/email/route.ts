@@ -53,6 +53,7 @@ export async function POST(request: NextRequest) {
         sentCount:  0,
         failedCount: 0,
         sentBy: session?.user.email ?? undefined,
+        html,
       },
     })
 

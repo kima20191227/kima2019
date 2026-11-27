@@ -36,6 +36,8 @@ export function EmailLogList() {
   const [recipients, setRecipients] = useState<Recipient[]>([])
   const [detailLoading, setDetailLoading] = useState(false)
   const [filter, setFilter] = useState<'ALL' | 'FAILED' | 'SUCCESS'>('ALL')
+  const [canRetry, setCanRetry] = useState(false)
+  const [retrying, setRetrying] = useState(false)
 
   const fetchLogs = useCallback(async (p: number) => {
     setLoading(true)
@@ -63,8 +65,34 @@ export function EmailLogList() {
       if (!res.ok) return
       const data = await res.json()
       setRecipients(data.recipients ?? [])
+      setCanRetry(!!data.canRetry)
+      if (data.log) setSelectedLog(data.log)
     } finally {
       setDetailLoading(false)
+    }
+  }
+
+  const retryFailed = async () => {
+    if (!selectedLog) return
+    if (!confirm(`실패한 ${selectedLog.failedCount}건에게 다시 발송할까요?
+(Gmail 제한을 피하려고 천천히 발송되어 1~2분 걸릴 수 있습니다.)`)) return
+    setRetrying(true)
+    try {
+      const res = await fetch('/api/admin/email/logs/retry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ logId: selectedLog.id }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        alert(data.error ?? '재발송에 실패했습니다.')
+        return
+      }
+      alert(`재발송 완료: 성공 ${data.sent}건 / 실패 ${data.failed}건`)
+      await fetchDetail(selectedLog, filter)
+      fetchLogs(page)
+    } finally {
+      setRetrying(false)
     }
   }
 
@@ -219,7 +247,18 @@ export function EmailLogList() {
                   {f === 'ALL' ? '전체' : f === 'FAILED' ? '실패만' : '성공만'}
                 </button>
               ))}
-              <span className="ml-auto text-xs text-gray-400 self-center">{recipients.length}건</span>
+              {selectedLog.failedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={retryFailed}
+                  disabled={retrying || !canRetry}
+                  title={canRetry ? undefined : '본문이 저장되지 않은 이전 발송 건은 재발송할 수 없습니다.'}
+                  className="ml-auto px-3 py-1 rounded-full text-xs font-medium bg-[#1B3A6B] text-white disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {retrying ? '재발송 중...' : `실패 ${selectedLog.failedCount}건 재발송`}
+                </button>
+              )}
+              <span className={`${selectedLog.failedCount > 0 ? '' : 'ml-auto '}text-xs text-gray-400 self-center`}>{recipients.length}건</span>
             </div>
 
             {/* 수신자 목록 */}

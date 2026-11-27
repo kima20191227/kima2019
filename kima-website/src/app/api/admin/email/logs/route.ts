@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
         select: {
           id: true, subject: true, targetRole: true,
           totalCount: true, sentCount: true, failedCount: true,
-          sentBy: true, createdAt: true,
+          sentBy: true, createdAt: true, html: true,
         },
       })
       if (!log) {
@@ -40,7 +40,8 @@ export async function GET(request: NextRequest) {
         orderBy: [{ status: 'asc' }, { email: 'asc' }],
       })
 
-      return NextResponse.json({ log, recipients })
+      const { html, ...logInfo } = log
+      return NextResponse.json({ log: logInfo, recipients, canRetry: !!html })
     }
 
     // ── 이력 목록 (최신순) ────────────────────────────────────────────────

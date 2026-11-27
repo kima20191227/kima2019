@@ -701,6 +701,7 @@ model EmailLog {
   sentCount   Int
   failedCount Int
   sentBy      String?            // 발송 관리자 이메일
+  html        String?            // 발송 본문 원본 (실패 건 재발송용, 이전 이력은 null)
   createdAt   DateTime           @default(now())
 
   recipients  EmailLogRecipient[]
