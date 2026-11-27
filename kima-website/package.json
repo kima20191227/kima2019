@@ -24,7 +24,7 @@
     "news:seed-government-sources": "tsx scripts/seed-government-news-sources.ts",
     "news:seed-press-sources": "tsx scripts/seed-press-news-sources.ts",
     "db:studio": "prisma studio",
-    "build:cf": "opennextjs-cloudflare build",
+    "build:cf": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion",
     "preview:cf": "opennextjs-cloudflare preview"
   },
   "dependencies": {
