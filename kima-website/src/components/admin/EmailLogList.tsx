@@ -38,6 +38,8 @@ export function EmailLogList() {
   const [filter, setFilter] = useState<'ALL' | 'FAILED' | 'SUCCESS'>('ALL')
   const [canRetry, setCanRetry] = useState(false)
   const [retrying, setRetrying] = useState(false)
+  const [showBodyInput, setShowBodyInput] = useState(false)
+  const [retryBody, setRetryBody] = useState('')
 
   const fetchLogs = useCallback(async (p: number) => {
     setLoading(true)
@@ -74,6 +76,7 @@ export function EmailLogList() {
 
   const retryFailed = async () => {
     if (!selectedLog) return
+    if (!canRetry && !retryBody.trim()) { alert('메일 내용을 입력해 주세요.'); return }
     if (!confirm(`실패한 ${selectedLog.failedCount}건에게 다시 발송할까요?
 (Gmail 제한을 피하려고 천천히 발송되어 1~2분 걸릴 수 있습니다.)`)) return
     setRetrying(true)
@@ -81,7 +84,12 @@ export function EmailLogList() {
       const res = await fetch('/api/admin/email/logs/retry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ logId: selectedLog.id }),
+        body: JSON.stringify({
+          logId: selectedLog.id,
+          ...(canRetry ? {} : {
+            html: retryBody.split('\n').map((line) => `<p style="margin:0 0 12px;">${line || '&nbsp;'}</p>`).join(''),
+          }),
+        }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -96,7 +104,7 @@ export function EmailLogList() {
     }
   }
 
-  const closeDetail = () => { setSelectedLog(null); setRecipients([]) }
+  const closeDetail = () => { setSelectedLog(null); setRecipients([]); setShowBodyInput(false); setRetryBody('') }
 
   if (loading) {
     return (
@@ -250,16 +258,32 @@ export function EmailLogList() {
               {selectedLog.failedCount > 0 && (
                 <button
                   type="button"
-                  onClick={retryFailed}
-                  disabled={retrying || !canRetry}
-                  title={canRetry ? undefined : '본문이 저장되지 않은 이전 발송 건은 재발송할 수 없습니다.'}
+                  onClick={canRetry || showBodyInput ? retryFailed : () => setShowBodyInput(true)}
+                  disabled={retrying}
                   className="ml-auto px-3 py-1 rounded-full text-xs font-medium bg-[#1B3A6B] text-white disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  {retrying ? '재발송 중...' : `실패 ${selectedLog.failedCount}건 재발송`}
+                  {retrying ? '재발송 중...' : !canRetry && !showBodyInput ? `실패 ${selectedLog.failedCount}건 재발송 (내용 입력)` : `실패 ${selectedLog.failedCount}건 재발송`}
                 </button>
               )}
               <span className={`${selectedLog.failedCount > 0 ? '' : 'ml-auto '}text-xs text-gray-400 self-center`}>{recipients.length}건</span>
             </div>
+
+            {/* 이전 발송 건: 본문 직접 입력 */}
+            {!canRetry && showBodyInput && selectedLog.failedCount > 0 && (
+              <div className="px-6 py-3 border-b border-gray-100 bg-amber-50">
+                <p className="text-xs text-amber-800 mb-2">
+                  이 발송 건은 메일 내용이 저장돼 있지 않습니다. 처음 보낸 내용을 그대로 붙여넣고 위의 재발송 버튼을 다시 눌러 주세요.
+                  (&#123;&#123;이름&#125;&#125;은 각자 이름으로 바뀝니다)
+                </p>
+                <textarea
+                  value={retryBody}
+                  onChange={(e) => setRetryBody(e.target.value)}
+                  rows={6}
+                  placeholder="메일 내용을 붙여넣으세요"
+                  className="w-full text-xs border border-gray-200 rounded p-2"
+                />
+              </div>
+            )}
 
             {/* 수신자 목록 */}
             <div className="overflow-y-auto flex-1 px-6 py-3">

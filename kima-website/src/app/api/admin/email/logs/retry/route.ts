@@ -7,7 +7,8 @@ import { z } from 'zod/v4'
 
 export const maxDuration = 60
 
-const bodySchema = z.object({ logId: z.string().min(1) })
+// html: 본문이 저장되지 않은 이전 발송 건일 때만 직접 입력
+const bodySchema = z.object({ logId: z.string().min(1), html: z.string().min(1).optional() })
 
 function escapeHtml(str: string): string {
   return str
@@ -42,9 +43,10 @@ export async function POST(request: NextRequest) {
     if (!log) {
       return NextResponse.json({ error: '이력을 찾을 수 없습니다.' }, { status: 404 })
     }
-    if (!log.html) {
+    const html = log.html ?? parsed.data.html
+    if (!html) {
       return NextResponse.json(
-        { error: '본문이 저장되지 않은 이전 발송 건이라 재발송할 수 없습니다. 새로 작성해 주세요.' },
+        { error: '본문이 저장되지 않은 이전 발송 건입니다. 메일 내용을 입력해 주세요.' },
         { status: 400 },
       )
     }
@@ -56,6 +58,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, total: 0, sent: 0, failed: 0 })
     }
 
+    if (!log.html) {
+      await prisma.emailLog.update({ where: { id: log.id }, data: { html } })
+    }
+
     // Gmail 일시 차단(421 4.3.0)을 피하기 위해 소량씩 + 간격을 두고 발송
     const BATCH_SIZE = 5
     const BATCH_DELAY_MS = 1000
@@ -65,7 +71,7 @@ export async function POST(request: NextRequest) {
     for (let i = 0; i < failedRows.length; i += BATCH_SIZE) {
       const batch = failedRows.slice(i, i + BATCH_SIZE)
       const results = await Promise.allSettled(
-        batch.map((r) => sendEmail(r.email, log.subject, personalizeHtml(log.html!, r.name))),
+        batch.map((r) => sendEmail(r.email, log.subject, personalizeHtml(html, r.name))),
       )
       await Promise.all(
         results.map((res, idx) => {
