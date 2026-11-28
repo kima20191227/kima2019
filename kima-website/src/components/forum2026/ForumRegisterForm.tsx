@@ -131,11 +131,9 @@ function SuccessView({ depositorName }: { depositorName: string }) {
 interface ForumRegisterFormProps {
   defaultName?: string
   defaultEmail?: string
-  /** 신청 마감 표시 문구 (서버에서 포맷해 전달 — 하이드레이션 불일치 방지) */
-  deadlineText?: string
 }
 
-export function ForumRegisterForm({ defaultName = '', defaultEmail = '', deadlineText }: ForumRegisterFormProps) {
+export function ForumRegisterForm({ defaultName = '', defaultEmail = '' }: ForumRegisterFormProps) {
   const [serverError, setServerError] = useState('')
   const [completedDepositor, setCompletedDepositor] = useState<string | null>(null)
   const [showAllLanguages, setShowAllLanguages] = useState(false)
@@ -434,12 +432,6 @@ export function ForumRegisterForm({ defaultName = '', defaultEmail = '', deadlin
             <span className="block text-xs text-gray-500">{FORUM_FEE_NOTE}</span>
           </dd>
         </div>
-        {deadlineText && (
-          <div className="flex gap-3">
-            <dt className="w-16 flex-shrink-0 text-gray-500">신청 마감</dt>
-            <dd className="font-semibold text-gray-900">{deadlineText}</dd>
-          </div>
-        )}
         <div className="flex gap-3">
           <dt className="w-16 flex-shrink-0 text-gray-500">입금 계좌</dt>
           <dd className="font-semibold text-gray-900 break-all">

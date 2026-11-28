@@ -108,13 +108,12 @@ describe('ForumRegisterForm', () => {
     expect(screen.queryByLabelText('캄보디아어')).not.toBeInTheDocument()
   })
 
-  it('제출 버튼 위에 참가비·신청 마감·입금 계좌 요약을 보여준다', () => {
-    render(<ForumRegisterForm deadlineText="12월 7일 (월)" />)
+  it('제출 버튼 위에 참가비·입금 계좌 요약을 보여준다', () => {
+    render(<ForumRegisterForm />)
     const box = within(screen.getByLabelText('신청 요약'))
     expect(box.getByText('참가비')).toBeInTheDocument()
     expect(box.getByText('5만 원')).toBeInTheDocument()
-    expect(box.getByText('신청 마감')).toBeInTheDocument()
-    expect(box.getByText('12월 7일 (월)')).toBeInTheDocument()
+    expect(box.queryByText('신청 마감')).not.toBeInTheDocument()
     expect(box.getByText('입금 계좌')).toBeInTheDocument()
     expect(box.getByText(/하나은행 435-910079-52904/)).toBeInTheDocument()
     expect(box.getByText('참석 일수와 관계없이 동일 (1일만 참석해도 5만 원)')).toBeInTheDocument()

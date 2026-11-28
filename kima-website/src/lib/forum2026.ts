@@ -7,9 +7,6 @@ export const FORUM_KEY = '2026'
 /** 신청 접수 on/off (false면 페이지는 보이되 신청을 받지 않는다) */
 export const FORUM_IS_OPEN = true
 
-/** 신청 마감 — 2026-12-02 23:59:59 KST */
-export const FORUM_DEADLINE = new Date('2026-12-02T23:59:59+09:00')
-
 export const FORUM_INFO = {
   title: '2026 KIMA 포럼',
   subtitle: 'Reflection & Outlook',
@@ -99,7 +96,7 @@ export function getForumDayLabel(value: string) {
   return FORUM_DAYS.find((d) => d.value === value)?.label ?? value
 }
 
-/** 신청 가능 여부 (접수 플래그 + 마감 시각) */
-export function isForumRegistrationOpen(now: Date = new Date()) {
-  return FORUM_IS_OPEN && now.getTime() <= FORUM_DEADLINE.getTime()
+/** 신청 가능 여부 (접수 플래그만 확인 — 마감 시각 없음) */
+export function isForumRegistrationOpen() {
+  return FORUM_IS_OPEN
 }

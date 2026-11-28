@@ -11,7 +11,6 @@ import {
   FORUM_CONTACT_EMAIL,
   FORUM_TRANSIT,
   FORUM_VENUE_PHONE,
-  FORUM_DEADLINE,
   FORUM_DIRECTIONS_TEXT,
   FORUM_FEE_NOTE,
   FORUM_INFO,
@@ -49,13 +48,6 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
-
-const DEADLINE_TEXT = FORUM_DEADLINE.toLocaleDateString('ko-KR', {
-  timeZone: 'Asia/Seoul',
-  month: 'long',
-  day: 'numeric',
-  weekday: 'short',
-})
 
 const ENCODED_ADDRESS = encodeURIComponent(FORUM_INFO.venueAddress)
 const MAP_LINKS = [
@@ -205,16 +197,14 @@ export default async function Forum2026Page() {
           <div className="mb-5">
             <h2 className="text-xl font-bold text-[#1B3A6B]">참가 신청</h2>
             <p className="text-sm text-gray-500 mt-1">
-              로그인 없이 신청할 수 있습니다. 신청 마감: {DEADLINE_TEXT}
+              로그인 없이 신청할 수 있습니다.
             </p>
           </div>
 
           {isOpen ? (
             <ForumRegisterForm
               defaultName={session?.user?.name ?? ''}
-              defaultEmail={session?.user?.email ?? ''}
-              deadlineText={DEADLINE_TEXT}
-            />
+              defaultEmail={session?.user?.email ?? ''}            />
           ) : (
             <div className="rounded-xl bg-gray-50 p-6 text-center">
               <p className="font-semibold text-gray-800">신청이 마감되었습니다.</p>

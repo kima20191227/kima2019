@@ -6,7 +6,7 @@ import { auth } from '@/lib/auth'
 import { hasAdminMenu } from '@/lib/adminAccess'
 import { ARCHIVE_RECORDS } from '../archive/data'
 import { ForumArchiveForm } from '@/components/admin/ForumArchiveForm'
-import { FORUM_DEADLINE, FORUM_INFO, isForumRegistrationOpen } from '@/lib/forum2026'
+import { FORUM_INFO, isForumRegistrationOpen } from '@/lib/forum2026'
 import { getForumSurveyState } from '@/lib/forumSurvey'
 import type { Metadata } from 'next'
 
@@ -94,8 +94,7 @@ export default async function ForumPage() {
               </p>
               <h2 className="text-xl sm:text-2xl font-bold">{FORUM_INFO.title}</h2>
               <p className="mt-1 text-sm text-blue-200">
-                {FORUM_INFO.dateText} · {FORUM_INFO.venueName} · 신청 마감{' '}
-                {FORUM_DEADLINE.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' })}
+                {FORUM_INFO.dateText} · {FORUM_INFO.venueName}
               </p>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#C8922A] text-white text-sm font-semibold group-hover:bg-[#b07f22] transition-colors">
