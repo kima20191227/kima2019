@@ -52,8 +52,8 @@ describe('answerToCell', () => {
 
 describe('getForumSurveyState', () => {
   it('시작 전·진행 중·마감을 구분한다', () => {
-    expect(getForumSurveyState(new Date('2026-12-09T12:00:00+09:00'))).toBe('before')
-    expect(getForumSurveyState(new Date('2026-12-10T00:00:00+09:00'))).toBe('open')
+    expect(getForumSurveyState(new Date('2026-11-29T12:00:00+09:00'))).toBe('before')
+    expect(getForumSurveyState(new Date('2026-11-30T00:00:00+09:00'))).toBe('open')
     expect(getForumSurveyState(new Date('2027-01-16T00:00:00+09:00'))).toBe('closed')
   })
 })

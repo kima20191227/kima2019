@@ -27,13 +27,13 @@ export const FORUM_SURVEY_TITLE = '2026 KIMA 포럼 피드백 설문'
 /** 설문 접수 on/off (false면 기간과 관계없이 받지 않는다) */
 export const FORUM_SURVEY_ENABLED = true
 
-/** 설문 시작 — 포럼 마지막 날(12/10) 0시부터. 행사 중에도 바로 참여할 수 있게 한다 */
-export const FORUM_SURVEY_OPENS_AT = new Date('2026-12-10T00:00:00+09:00')
+/** 설문 시작 — 2026-11-30 0시부터 (당초 포럼 마지막 날 12/10 오픈 예정이었으나 앞당김) */
+export const FORUM_SURVEY_OPENS_AT = new Date('2026-11-30T00:00:00+09:00')
 
 /** 설문 마감 — 2027-01-15 23:59:59 KST */
 export const FORUM_SURVEY_CLOSES_AT = new Date('2027-01-15T23:59:59+09:00')
 
-export const FORUM_SURVEY_OPENS_TEXT = '2026년 12월 10일(목)'
+export const FORUM_SURVEY_OPENS_TEXT = '2026년 11월 30일(월)'
 export const FORUM_SURVEY_CLOSES_TEXT = '2027년 1월 15일(금)'
 
 export type ForumSurveyState = 'before' | 'open' | 'closed'
