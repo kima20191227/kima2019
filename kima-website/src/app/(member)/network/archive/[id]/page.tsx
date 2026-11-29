@@ -8,6 +8,7 @@ import { ARCHIVE_RECORDS } from '../data'
 import { ForumArchiveForm } from '@/components/admin/ForumArchiveForm'
 import { ForumArchiveDeleteButton } from '@/components/admin/ForumArchiveDeleteButton'
 import type { Metadata } from 'next'
+import { convertDriveUrl } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -307,7 +308,7 @@ function ArchiveDetailView({
               {photos.map((url, i) => (
                 <a key={i} href={url} target="_blank" rel="noopener noreferrer" title={`사진 ${i + 1}`}>
                   <div className="relative w-full aspect-square">
-                    <Image src={url} alt={`사진 ${i + 1}`}
+                    <Image src={convertDriveUrl(url)} alt={`사진 ${i + 1}`}
                       fill className="object-cover rounded-lg hover:opacity-90 transition-opacity" />
                   </div>
                 </a>

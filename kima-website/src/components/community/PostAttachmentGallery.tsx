@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { ImageLightbox } from '@/components/story/ImageLightbox'
+import { convertDriveUrl } from '@/lib/utils'
 
 interface ImageItem {
   url: string
@@ -18,7 +19,7 @@ export function PostAttachmentGallery({ images }: Props) {
 
   if (images.length === 0) return null
 
-  const urls = images.map((img) => img.url)
+  const urls = images.map((img) => convertDriveUrl(img.url))
   const [first, ...rest] = images
 
   return (
@@ -30,7 +31,7 @@ export function PostAttachmentGallery({ images }: Props) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={first.url}
+          src={convertDriveUrl(first.url)}
           alt={first.name}
           className="w-full h-auto block group-hover:brightness-95 transition-[filter] duration-200"
         />
@@ -48,7 +49,7 @@ export function PostAttachmentGallery({ images }: Props) {
               className="relative w-full h-44 rounded-lg overflow-hidden bg-gray-100 cursor-zoom-in group"
             >
               <Image
-                src={img.url}
+                src={convertDriveUrl(img.url)}
                 alt={img.name}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-200"

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { sanitizeRichHtml } from '@/lib/sanitizeHtml'
 import { AttachmentSection, type Attachment } from '@/components/ui/AttachmentSection'
+import { convertDriveUrl } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -120,7 +121,7 @@ export default async function PrayerDetailPage({ params }: Props) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={i}
-                  src={url}
+                  src={convertDriveUrl(url)}
                   alt={`첨부 사진 ${i + 1}`}
                   className="w-full rounded-lg object-cover aspect-square"
                 />

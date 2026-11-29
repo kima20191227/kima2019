@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
+import { convertDriveUrl } from '@/lib/utils'
 
 interface Props {
   images: string[]
@@ -73,7 +74,7 @@ export function ImageLightbox({ images, initialIndex = 0, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <Image
-          src={images[current]}
+          src={convertDriveUrl(images[current])}
           alt={`이미지 ${current + 1}`}
           fill
           className="object-contain"
@@ -108,7 +109,7 @@ export function ImageLightbox({ images, initialIndex = 0, onClose }: Props) {
                 i === current ? 'border-white' : 'border-transparent opacity-50 hover:opacity-80'
               }`}
             >
-              <Image src={src} alt="" fill className="object-cover" sizes="48px" />
+              <Image src={convertDriveUrl(src)} alt="" fill className="object-cover" sizes="48px" />
             </button>
           ))}
         </div>

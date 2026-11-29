@@ -9,6 +9,7 @@ import { ForumArchiveForm } from '@/components/admin/ForumArchiveForm'
 import { FORUM_INFO, isForumRegistrationOpen } from '@/lib/forum2026'
 import { getForumSurveyState } from '@/lib/forumSurvey'
 import type { Metadata } from 'next'
+import { convertDriveUrl } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -186,7 +187,7 @@ export default async function ForumPage() {
                   {record.photo ? (
                     <div className="w-28 sm:w-36 shrink-0 relative overflow-hidden">
                       <Image
-                        src={record.photo}
+                        src={convertDriveUrl(record.photo)}
                         alt={record.title}
                         fill
                         className="object-cover"
