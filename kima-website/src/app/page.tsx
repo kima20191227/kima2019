@@ -6,6 +6,7 @@ import { PopupBanner } from '@/components/home/PopupBanner'
 import { CounterSection } from '@/components/home/CounterSection'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { convertDriveUrl } from '@/lib/utils'
 
 export const revalidate = 300
 
@@ -14,14 +15,14 @@ function getStoryThumb(story: {
   images: string[]
   videoUrls: string[]
 }): string | null {
-  if (story.thumbnail) return story.thumbnail
+  if (story.thumbnail) return convertDriveUrl(story.thumbnail)
   if (story.videoUrls.length > 0) {
     const ytMatch = story.videoUrls[0].match(
       /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
     )
     if (ytMatch) return `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`
   }
-  return story.images[0] ?? null
+  return story.images[0] ? convertDriveUrl(story.images[0]) : null
 }
 
 export default async function HomePage() {
@@ -257,6 +258,7 @@ export default async function HomePage() {
                               alt={story.title}
                               fill
                               sizes="(min-width: 1024px) 25vw, 50vw"
+                              unoptimized
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           ) : (
