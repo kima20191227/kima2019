@@ -265,12 +265,22 @@ export default async function Forum2026Page() {
             보내 주신 의견은 내년 포럼을 준비하는 데 귀하게 쓰겠습니다.
           </p>
           {surveyState === 'open' ? (
-            <Link
-              href="/forum2026/survey"
-              className="mt-4 inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#1B3A6B] text-white text-sm font-semibold hover:bg-[#142d54] transition-colors"
-            >
-              설문 참여하기
-            </Link>
+            <div className="mt-5 flex flex-col items-center gap-4">
+              <Image
+                src="/images/forum2026-survey-qr.png"
+                alt="2026 KIMA 포럼 피드백 설문 QR코드"
+                width={200}
+                height={200}
+                className="w-40 h-40 rounded-lg border border-gray-200"
+              />
+              <Link
+                href="/forum2026/survey"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#1B3A6B] text-white text-sm font-semibold hover:bg-[#142d54] transition-colors"
+              >
+                설문 참여하기
+              </Link>
+              <p className="text-xs text-gray-400 break-all">https://kima2019.org/forum2026/survey</p>
+            </div>
           ) : (
             <p className="mt-4 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-600">
               {surveyState === 'before'
