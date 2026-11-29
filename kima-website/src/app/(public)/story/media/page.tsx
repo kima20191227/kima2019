@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
+import { convertDriveUrl } from '@/lib/utils'
 import { OfficerWriteButton } from '@/components/story/OfficerWriteButton'
 import { MediaCardActions } from '@/components/story/MediaCardActions'
 import type { Metadata } from 'next'
@@ -37,7 +38,8 @@ export default async function MediaPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => {
-              const cover = event.images[0] ?? null
+              const rawCover = event.thumbnail ?? event.images[0] ?? null
+              const cover = rawCover ? convertDriveUrl(rawCover) : null
               const extraCount = event.images.length - 1
               return (
                 <div key={event.id} className="group relative">
@@ -53,6 +55,7 @@ export default async function MediaPage() {
                             src={cover}
                             alt={event.title}
                             fill
+                            unoptimized
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           {event.images.length > 1 && (

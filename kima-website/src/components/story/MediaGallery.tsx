@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
+import { convertDriveUrl } from '@/lib/utils'
 
 interface Props {
   images: string[]
@@ -48,9 +49,10 @@ export function MediaGallery({ images, title }: Props) {
             className="aspect-square overflow-hidden rounded-lg cursor-pointer hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-[#C8922A] relative"
           >
             <Image
-              src={src}
+              src={convertDriveUrl(src)}
               alt={`${title} ${i + 1}`}
               fill
+              unoptimized
               className="object-cover"
             />
           </button>
@@ -83,9 +85,10 @@ export function MediaGallery({ images, title }: Props) {
             {/* 이미지 */}
             <div className="relative h-[80vh] w-full">
               <Image
-                src={images[selected]}
+                src={convertDriveUrl(images[selected])}
                 alt={`${title} ${selected + 1}`}
                 fill
+                unoptimized
                 className="object-contain rounded-lg"
               />
             </div>
