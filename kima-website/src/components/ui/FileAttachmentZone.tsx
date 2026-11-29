@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { uploadResourceFile } from '@/lib/uploadClient'
+import { convertDriveUrl } from '@/lib/utils'
 
 export interface AttachedFile {
   url: string
@@ -306,9 +307,29 @@ export function FileAttachmentZone({
               key={item.id}
               className="flex items-center gap-3 px-3 py-2 bg-gray-50 rounded-lg border border-gray-100"
             >
-              <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#1B3A6B]/10 shrink-0 text-[#1B3A6B]">
-                <FileIcon type={item.type} />
-              </div>
+              {item.status === 'done' && item.url && isImage(item.type) ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-gray-100 border-2 ${
+                    item.isCover ? 'border-[#C8922A]' : 'border-transparent'
+                  }`}
+                  aria-label={`${item.name} 크게 보기`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={convertDriveUrl(item.url)}
+                    alt={item.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </a>
+              ) : (
+                <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#1B3A6B]/10 shrink-0 text-[#1B3A6B]">
+                  <FileIcon type={item.type} />
+                </div>
+              )}
 
               <span className="flex-1 text-xs text-gray-700 truncate">{item.name}</span>
 
