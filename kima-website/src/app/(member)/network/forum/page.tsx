@@ -69,6 +69,30 @@ export default async function ForumPage() {
   const records = [...fromDB, ...fromStatic]
   const typeInfo = getEventType('FORUM')
 
+  const registrationOpen = isForumRegistrationOpen()
+  const surveyState = getForumSurveyState()
+  const BADGE_ON = 'bg-green-50 text-green-700'
+  const BADGE_OFF = 'bg-gray-100 text-gray-500'
+  const menuItems: { icon: string; label: string; href: string; badge?: { text: string; tone: string } }[] = [
+    { icon: '📋', label: '행사 안내', href: '/forum2026#info' },
+    { icon: '🚌', label: '오시는 길', href: '/forum2026#directions' },
+    { icon: '🎬', label: '홍보영상', href: '/forum2026#video' },
+    {
+      icon: '✍️', label: '참가 신청서', href: '/forum2026#form',
+      badge: registrationOpen ? { text: '접수 중', tone: BADGE_ON } : { text: '마감', tone: BADGE_OFF },
+    },
+    { icon: '💳', label: '입금 안내', href: '/forum2026#payment' },
+    { icon: '🤝', label: '후원 (미션펀드)', href: '/forum2026#missionfund' },
+    {
+      icon: '📝', label: '피드백 설문', href: '/forum2026/survey',
+      badge:
+        surveyState === 'open' ? { text: '참여 가능', tone: BADGE_ON }
+        : surveyState === 'before' ? { text: '오픈 예정', tone: BADGE_OFF }
+        : { text: '마감', tone: BADGE_OFF },
+    },
+    { icon: '📖', label: '포럼 책자', href: '/forum2026/book' },
+  ]
+
   return (
     <div className="min-h-screen bg-[#F8F9FA]">
       <div className="bg-[#1B3A6B] text-white py-14 px-4">
@@ -83,46 +107,44 @@ export default async function ForumPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
 
-        {/* 2026 포럼 참가 신청 배너 */}
-        {isForumRegistrationOpen() && (
-          <Link
-            href="/forum2026"
-            className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#1B3A6B] rounded-xl p-6 sm:p-7 text-white shadow-sm hover:shadow-md transition-shadow group"
-          >
+        {/* 2026 포럼 메뉴 */}
+        <section aria-labelledby="forum2026-menu" className="bg-white rounded-xl border border-[#C8922A]/40 shadow-sm overflow-hidden">
+          <div className="bg-[#1B3A6B] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <p className="text-[#C8922A] text-xs font-semibold tracking-widest uppercase mb-1">
-                {FORUM_INFO.subtitle} · 참가 신청 접수 중
+                {FORUM_INFO.subtitle}
               </p>
-              <h2 className="text-xl sm:text-2xl font-bold">{FORUM_INFO.title}</h2>
+              <h2 id="forum2026-menu" className="text-xl sm:text-2xl font-bold">{FORUM_INFO.title}</h2>
               <p className="mt-1 text-sm text-blue-200">
                 {FORUM_INFO.dateText} · {FORUM_INFO.venueName}
               </p>
             </div>
-            <span className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#C8922A] text-white text-sm font-semibold group-hover:bg-[#b07f22] transition-colors">
-              참가 신청하기
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </span>
-          </Link>
-        )}
-
-        {/* 2026 포럼 피드백 설문 배너 */}
-        {getForumSurveyState() === 'open' && (
-          <Link
-            href="/forum2026/survey"
-            className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-[#C8922A] rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow group"
-          >
-            <div>
-              <p className="text-[#C8922A] text-xs font-semibold tracking-widest uppercase mb-1">Feedback</p>
-              <h2 className="text-lg sm:text-xl font-bold text-[#1B3A6B]">{FORUM_INFO.title} 피드백 설문</h2>
-              <p className="mt-1 text-sm text-gray-600">참석하셨나요? 5분 설문으로 내년 포럼을 함께 만들어 주세요. (무기명 가능)</p>
-            </div>
-            <span className="shrink-0 inline-flex items-center px-5 py-2.5 rounded-lg bg-[#1B3A6B] text-white text-sm font-semibold group-hover:bg-[#142d54] transition-colors">
-              설문 참여하기
-            </span>
-          </Link>
-        )}
+            <Link
+              href="/forum2026"
+              className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#C8922A] text-white text-sm font-semibold hover:bg-[#b07f22] transition-colors"
+            >
+              포럼 안내 페이지
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-gray-100">
+            {menuItems.map((item) => (
+              <li key={item.label} className="bg-white">
+                <a
+                  href={item.href}
+                  className="flex h-full flex-col items-center justify-center gap-1 px-3 py-5 text-center hover:bg-[#F8F9FA] transition-colors"
+                >
+                  <span className="text-2xl" aria-hidden="true">{item.icon}</span>
+                  <span className="text-sm font-semibold text-[#1B3A6B]">{item.label}</span>
+                  {item.badge && (
+                    <span className={`mt-0.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${item.badge.tone}`}>
+                      {item.badge.text}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* 안내 */}
         <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 space-y-4 text-gray-700 leading-relaxed">
