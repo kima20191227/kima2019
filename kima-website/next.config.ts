@@ -47,8 +47,19 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // 포럼 2026 책자 웹뷰어 (public/forum2026-book/ 의 정적 HTML + 페이지 JPG)
+  async rewrites() {
+    return [
+      { source: '/forum2026/book', destination: '/forum2026-book/index.html' },
+    ]
+  },
   async headers() {
     return [
+      {
+        // 책자 페이지 이미지는 최종본이라 오래 캐시 (교체 시 파일명을 바꾸거나 쿼리로 무효화)
+        source: '/forum2026-book/pages/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
       {
         source: '/(.*)',
         headers: [

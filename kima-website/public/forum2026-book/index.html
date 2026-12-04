@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 제5회 KIMA 포럼 책자</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3044;--cream:#F5EFE6;--gold:#D6A85F;--brown:#8A5A33;--bar:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#26323f;color:#fff;font-family:'Noto Sans KR',sans-serif;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;height:var(--bar);background:var(--navy);display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:2px solid var(--gold);z-index:10}
+header .t{flex:1;min-width:0;line-height:1.2}
+header .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .t span{font-size:11px;color:var(--gold);letter-spacing:.04em}
+button,a.btn{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+button:hover,a.btn:hover{background:rgba(255,255,255,.22)}
+button:disabled,a.btn.off{opacity:.45;cursor:not-allowed}
+a.btn.pdf{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+a.btn.pdf.off{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);font-weight:400}
+#stage{position:fixed;top:var(--bar);bottom:60px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:2px;overflow:auto;padding:12px;touch-action:pan-y}
+#stage.zoom{align-items:flex-start;justify-content:flex-start}
+#stage img{display:block;background:var(--cream);box-shadow:0 6px 24px rgba(0,0,0,.45);height:100%;width:auto;max-width:100%;object-fit:contain}
+#stage.zoom img{height:auto;width:1400px;max-width:none;flex:none}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:72px;font-size:26px;padding:0;justify-content:center;z-index:5;background:rgba(31,48,68,.75)}
+#prev{left:6px}#next{right:6px}
+footer{position:fixed;bottom:0;left:0;right:0;height:60px;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;border-top:1px solid rgba(255,255,255,.15);z-index:10}
+#cnt{font-size:14px;min-width:150px;text-align:center}
+#cnt small{display:block;font-size:11px;color:var(--gold)}
+#drawer{position:fixed;top:var(--bar);right:0;bottom:60px;width:min(360px,100%);background:#1b2735;overflow:auto;padding:12px;transform:translateX(100%);transition:transform .2s;z-index:20;display:block;font-size:0}
+#drawer.open{transform:none}
+@media(min-width:760px){body.tocopen #stage{right:min(480px,100%)}body.tocopen .nav#next{right:calc(min(480px,100%) + 6px)}}
+#drawer .toc.cur{background:rgba(214,168,95,.22)}
+#drawer figure{display:inline-block;vertical-align:top;width:calc(50% - 5px);margin:0 10px 10px 0;box-sizing:border-box;cursor:pointer;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#0003}
+#drawer .toc{display:flex;gap:10px;font-size:14px;line-height:1.4;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.1);color:#e8e8e8;cursor:pointer}
+#drawer .toc b{flex:none;width:34px;text-align:right;color:var(--gold);font-weight:700}
+#drawer{width:min(480px,100%)}
+#drawer .tocH{display:flex;align-items:baseline;gap:10px;background:#243447;color:#fff;padding:8px 10px;margin-top:10px;font-size:13px;border-left:4px solid var(--gold)}
+#drawer .tocH b{font-size:16px;color:var(--gold)}
+#drawer .toc{display:flex;gap:10px;align-items:flex-start;padding:8px 6px}
+#drawer .toc em{flex:none;width:82px;font-style:normal;font-size:11.5px;color:#9fb0c3;padding-top:2px}
+#drawer .toc .m{flex:1;min-width:0}
+#drawer .toc .a{font-size:14px;font-weight:600;color:#f1f1f1}
+#drawer .toc .s{font-size:12.5px;color:#d6b26a;margin-top:2px}
+#drawer .toc.sub .a{font-weight:400}
+#drawer .toc b{flex:none;width:34px;text-align:right;color:var(--gold)}
+#drawer .toc:hover{background:rgba(255,255,255,.08)}
+#drawer figure.on{border-color:var(--gold)}
+#drawer img{width:100%;aspect-ratio:200/280;object-fit:cover;display:block;background:#2a3a4d}
+#drawer figcaption{font-size:11px;line-height:1.4;padding:4px 6px;color:#ddd}
+.draft{position:fixed;left:50%;transform:translateX(-50%);bottom:66px;font-size:11px;color:#fff;background:rgba(138,90,51,.9);padding:3px 10px;border-radius:99px;z-index:6;pointer-events:none}
+@media(max-width:560px){header .t span{display:none}header .hide-s{display:none}#cnt{min-width:110px}.nav{width:36px;height:60px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><b>2026 제5회 KIMA 포럼 책자</b><span>Reflection &amp; Outlook · 12.8–10 광은기도원</span></div>
+  <button id="thumbs" aria-label="목차">목차</button>
+  <button id="zoom" class="hide-s">확대</button>
+  <a id="pdf" class="btn pdf off" href="#" target="_blank" rel="noopener">PDF 다운로드</a>
+</header>
+
+<main id="stage" aria-live="polite"></main>
+<button class="nav" id="prev" aria-label="이전 페이지">‹</button>
+<button class="nav" id="next" aria-label="다음 페이지">›</button>
+<div class="draft">최종본 · 2026. 12. 8(화) ~ 10(목) · 광은기도원</div>
+
+<aside id="drawer" aria-label="페이지 목록"></aside>
+
+<footer>
+  <button id="first">처음</button>
+  <div id="cnt"></div>
+  <button id="last">끝</button>
+  <button id="gtog">간지 ✓</button>
+</footer>
+
+<script>
+// ───── 설정 ─────
+// 최종 PDF를 홈페이지에 올린 뒤 그 주소를 아래에 넣으면 'PDF 다운로드' 버튼이 활성화됩니다.
+var PDF_URL = "";
+var TITLES = ["00 표지", "표2 광고 (한밭제일교회·장자선교회)", "내지 (속표지)", "목차", "01 환영사", "01 환영사 (2/2)", "02 축사 1", "02 축사 2 (강대흥)", "02 축사 3 (한철호)", "03 한눈에 보는 일정표", "03 전체 일정표", "강사 소개 · 2", "강사 프로필 (1/2)", "강사 프로필 (2/2)", "D1 개회예배", "D1 개회예배 요약·메모", "D1 Keynote 원고", "D1 Keynote 원고 (2/5)", "D1 Keynote 원고 (3/5)", "D1 Keynote 원고 (4/5)", "D1 Keynote 원고 (5/5)", "D1 Keynote 요약·메모", "D1 특강 1 원고", "D1 특강 1 원고 (2/10)", "D1 특강 1 원고 (3/10)", "D1 특강 1 원고 (4/10)", "D1 특강 1 원고 (5/10)", "D1 특강 1 원고 (6/10)", "D1 특강 1 원고 (7/10)", "D1 특강 1 원고 (8/10)", "D1 특강 1 원고 (9/10)", "D1 특강 1 원고 (10/10)", "메모 (면 맞춤)", "D1 특강 1 요약·메모", "D1 조별 토론 1", "메모 (면 맞춤)", "D1 저녁집회", "D1 저녁집회 요약·메모", "D2 Morning Chapel", "D2 Morning Chapel 요약·메모", "메모 (면 맞춤)", "D2 Session 1 오프너", "D2 S1 원고 · 몽골", "D2 S1 원고 · 몽골 (2/7)", "D2 S1 원고 · 몽골 (3/7)", "D2 S1 원고 · 몽골 (4/7)", "D2 S1 원고 · 몽골 (5/7)", "D2 S1 원고 · 몽골 (6/7)", "D2 S1 원고 · 몽골 (7/7)", "메모 (면 맞춤)", "D2 S1 원고 · 태국", "D2 S1 원고 · 태국 (2/10)", "D2 S1 원고 · 태국 (3/10)", "D2 S1 원고 · 태국 (4/10)", "D2 S1 원고 · 태국 (5/10)", "D2 S1 원고 · 태국 (6/10)", "D2 S1 원고 · 태국 (7/10)", "D2 S1 원고 · 태국 (8/10)", "D2 S1 원고 · 태국 (9/10)", "D2 S1 원고 · 태국 (10/10)", "D2 S1 원고 · 네팔", "D2 S1 원고 · 네팔 (2/11)", "D2 S1 원고 · 네팔 (3/11)", "D2 S1 원고 · 네팔 (4/11)", "D2 S1 원고 · 네팔 (5/11)", "D2 S1 원고 · 네팔 (6/11)", "D2 S1 원고 · 네팔 (7/11)", "D2 S1 원고 · 네팔 (8/11)", "D2 S1 원고 · 네팔 (9/11)", "D2 S1 원고 · 네팔 (10/11)", "D2 S1 원고 · 네팔 (11/11)", "메모 (면 맞춤)", "D2 S1 원고 · 베트남", "D2 S1 원고 · 베트남 (2/17)", "D2 S1 원고 · 베트남 (3/17)", "D2 S1 원고 · 베트남 (4/17)", "D2 S1 원고 · 베트남 (5/17)", "D2 S1 원고 · 베트남 (6/17)", "D2 S1 원고 · 베트남 (7/17)", "D2 S1 원고 · 베트남 (8/17)", "D2 S1 원고 · 베트남 (9/17)", "D2 S1 원고 · 베트남 (10/17)", "D2 S1 원고 · 베트남 (11/17)", "D2 S1 원고 · 베트남 (12/17)", "D2 S1 원고 · 베트남 (13/17)", "D2 S1 원고 · 베트남 (14/17)", "D2 S1 원고 · 베트남 (15/17)", "D2 S1 원고 · 베트남 (16/17)", "D2 S1 원고 · 베트남 (17/17)", "메모 (면 맞춤)", "D2 S1 원고 · 베트남(최다니엘)", "D2 S1 원고 · 베트남(최다니엘) (2/14)", "D2 S1 원고 · 베트남(최다니엘) (3/14)", "D2 S1 원고 · 베트남(최다니엘) (4/14)", "D2 S1 원고 · 베트남(최다니엘) (5/14)", "D2 S1 원고 · 베트남(최다니엘) (6/14)", "D2 S1 원고 · 베트남(최다니엘) (7/14)", "D2 S1 원고 · 베트남(최다니엘) (8/14)", "D2 S1 원고 · 베트남(최다니엘) (9/14)", "D2 S1 원고 · 베트남(최다니엘) (10/14)", "D2 S1 원고 · 베트남(최다니엘) (11/14)", "D2 S1 원고 · 베트남(최다니엘) (12/14)", "D2 S1 원고 · 베트남(최다니엘) (13/14)", "D2 S1 원고 · 베트남(최다니엘) (14/14)", "D2 조별 토론 2", "D2 Session 2 오프너", "D2 S2 원고 · 다문화가정", "D2 S2 원고 · 다문화가정 (2/8)", "D2 S2 원고 · 다문화가정 (3/8)", "D2 S2 원고 · 다문화가정 (4/8)", "D2 S2 원고 · 다문화가정 (5/8)", "D2 S2 원고 · 다문화가정 (6/8)", "D2 S2 원고 · 다문화가정 (7/8)", "D2 S2 원고 · 다문화가정 (8/8)", "D2 S2 원고 · 유학생", "D2 S2 원고 · 유학생 (2/7)", "D2 S2 원고 · 유학생 (3/7)", "D2 S2 원고 · 유학생 (4/7)", "D2 S2 원고 · 유학생 (5/7)", "D2 S2 원고 · 유학생 (6/7)", "D2 S2 원고 · 유학생 (7/7)", "메모 (면 맞춤)", "D2 S2 원고 · 지역교회", "D2 S2 원고 · 지역교회 (2/5)", "D2 S2 원고 · 지역교회 (3/5)", "D2 S2 원고 · 지역교회 (4/5)", "D2 S2 원고 · 지역교회 (5/5)", "메모 (면 맞춤)", "D2 S2 원고 · 이주민 근로자", "D2 S2 원고 · 이주민 근로자 (2/7)", "D2 S2 원고 · 이주민 근로자 (3/7)", "D2 S2 원고 · 이주민 근로자 (4/7)", "D2 S2 원고 · 이주민 근로자 (5/7)", "D2 S2 원고 · 이주민 근로자 (6/7)", "D2 S2 원고 · 이주민 근로자 (7/7)", "메모 (면 맞춤)", "D2 S2 원고 · 난민", "D2 S2 원고 · 난민 (2/9)", "D2 S2 원고 · 난민 (3/9)", "D2 S2 원고 · 난민 (4/9)", "D2 S2 원고 · 난민 (5/9)", "D2 S2 원고 · 난민 (6/9)", "D2 S2 원고 · 난민 (7/9)", "D2 S2 원고 · 난민 (8/9)", "D2 S2 원고 · 난민 (9/9)", "메모 (면 맞춤)", "D2 조별 토론 3", "메모 (면 맞춤)", "D2 저녁집회", "D2 저녁집회 요약·메모", "D3 Morning Chapel", "D3 Morning Chapel 요약·메모", "메모 (면 맞춤)", "D3 Session 3 오프너", "D3 S3 원고 · 홍광표", "D3 S3 원고 · 홍광표 (2/40)", "D3 S3 원고 · 홍광표 (3/40)", "D3 S3 원고 · 홍광표 (4/40)", "D3 S3 원고 · 홍광표 (5/40)", "D3 S3 원고 · 홍광표 (6/40)", "D3 S3 원고 · 홍광표 (7/40)", "D3 S3 원고 · 홍광표 (8/40)", "D3 S3 원고 · 홍광표 (9/40)", "D3 S3 원고 · 홍광표 (10/40)", "D3 S3 원고 · 홍광표 (11/40)", "D3 S3 원고 · 홍광표 (12/40)", "D3 S3 원고 · 홍광표 (13/40)", "D3 S3 원고 · 홍광표 (14/40)", "D3 S3 원고 · 홍광표 (15/40)", "D3 S3 원고 · 홍광표 (16/40)", "D3 S3 원고 · 홍광표 (17/40)", "D3 S3 원고 · 홍광표 (18/40)", "D3 S3 원고 · 홍광표 (19/40)", "D3 S3 원고 · 홍광표 (20/40)", "D3 S3 원고 · 홍광표 (21/40)", "D3 S3 원고 · 홍광표 (22/40)", "D3 S3 원고 · 홍광표 (23/40)", "D3 S3 원고 · 홍광표 (24/40)", "D3 S3 원고 · 홍광표 (25/40)", "D3 S3 원고 · 홍광표 (26/40)", "D3 S3 원고 · 홍광표 (27/40)", "D3 S3 원고 · 홍광표 (28/40)", "D3 S3 원고 · 홍광표 (29/40)", "D3 S3 원고 · 홍광표 (30/40)", "D3 S3 원고 · 홍광표 (31/40)", "D3 S3 원고 · 홍광표 (32/40)", "D3 S3 원고 · 홍광표 (33/40)", "D3 S3 원고 · 홍광표 (34/40)", "D3 S3 원고 · 홍광표 (35/40)", "D3 S3 원고 · 홍광표 (36/40)", "D3 S3 원고 · 홍광표 (37/40)", "D3 S3 원고 · 홍광표 (38/40)", "D3 S3 원고 · 홍광표 (39/40)", "D3 S3 원고 · 홍광표 (40/40)", "D3 S3 원고 · 서기원", "D3 S3 원고 · 서기원 (2/7)", "D3 S3 원고 · 서기원 (3/7)", "D3 S3 원고 · 서기원 (4/7)", "D3 S3 원고 · 서기원 (5/7)", "D3 S3 원고 · 서기원 (6/7)", "D3 S3 원고 · 서기원 (7/7)", "메모 (면 맞춤)", "D3 S3 원고 · 문창선", "D3 S3 원고 · 문창선 (2/7)", "D3 S3 원고 · 문창선 (3/7)", "D3 S3 원고 · 문창선 (4/7)", "D3 S3 원고 · 문창선 (5/7)", "D3 S3 원고 · 문창선 (6/7)", "D3 S3 원고 · 문창선 (7/7)", "D3 조별 토론 결론 발표", "D3 조별 토론 결론 발표 (2/5)", "D3 조별 토론 결론 발표 (3/5)", "D3 조별 토론 결론 발표 (4/5)", "D3 조별 토론 결론 발표 (5/5)", "D3 Wrap-Up·폐회", "D3 Wrap-Up 요약·메모", "찬양 악보 1 · 하늘의 문을 여소서", "찬양 악보 2 · 내 손을 주께 높이 듭니다", "찬양 악보 3 · 하나님의 부르심", "찬양 악보 4 · 완전하신 나의 주 · 더 원합니다", "찬양 악보 5 · 지금까지 지내온 것", "찬양 악보 6 · 주가 일하시네 · 아버지 당신의 마음이", "찬양 악보 7 · 그 사랑", "찬양 악보 8 · 나의 가장 낮은 마음", "찬양 악보 9 · 하나님의 사랑을", "찬양 악보 10 · 주와 같이 길 가는 것", "09 부록A 비전과 사명", "10 부록A 임원단", "11 부록B 홈페이지 안내", "12 부록B 회원가입·혜택", "14 부록D 구글 비영리", "15 부록D AI 홈페이지·미션펀드", "16 부록C 후원 안내", "메모 (면 맞춤)", "메모", "메모 (면 맞춤)", "메모 (면 맞춤)", "내지 광고 (모집 중)", "표3 광고 (숭실사이버대)", "표4 광고 (글로벌엘림재단)"];
+// ──────────────────
+var BT=TITLES, INS={}, GT=['Welcome','Day 1','Day 2','Day 3','Worship','Appendix'];
+var useG=true, V=[];
+function buildV(){V=[];for(var n=1;n<=BT.length;n++){if(useG&&INS[n]){V.push('b');V.push('g'+INS[n])}V.push(n-1)}}
+function bn(i){for(var k=i;k<V.length;k++){if(typeof V[k]==='number')return V[k]+1}return BT.length}
+function vidx(n){return V.indexOf(n-1)}
+function titleOf(i){var v=V[i];return typeof v==='number'?BT[v]:(v==='b'?'(간지 앞 백지)':'간지 · '+GT[+v.slice(1)-1])}
+buildV();
+var N=V.length, cur=0, spread=false, zoomed=false;
+var stage=document.getElementById('stage'),cnt=document.getElementById('cnt'),drawer=document.getElementById('drawer');
+var pad=function(n){return (n<10?'0':'')+n};
+var src=function(i){var v=V[i];if(typeof v!=='number')return v==='b'?'pages/blank.jpg':'pages/'+v+'.jpg';return 'pages/p'+pad(v+1)+'.jpg'};
+
+(function(){
+  var a=document.getElementById('pdf');
+  if(PDF_URL){a.href=PDF_URL;a.classList.remove('off')}
+  else{a.addEventListener('click',function(e){e.preventDefault()});a.title='최종 PDF 등록 후 활성화됩니다';a.textContent='PDF 준비 중'}
+})();
+
+var TOC=[["책자 앞부분", null, [[null, "표지 · 표2 광고 · 속표지", "", 1], [null, "목차", "", 4], [null, "환영사", "남양규 상임대표", 5], [null, "축사", "정홍열 총장 (아신대학교)", 7], [null, "축사", "강대흥 사무총장 (KWMA)", 8], [null, "축사", "한철호 대표 (미션파트너스)", 9], [null, "한눈에 보는 일정표", "", 10], [null, "전체 일정표", "", 11], [null, "예배와 집회 강사", "", 12], [null, "강사 프로필", "", 13]]], ["Day 1", "12. 8 (화)", [["14:00–15:00", "개회예배 · 한국교회 선교의 블루오션", "설교 홍문수 목사 (신반포교회 원로) · 룻 2:3-8", 15], ["15:00–15:20", "Keynote · Reflection & Outlook (돌아봄과 바라봄)", "최고수 목사 (공촌교회 · KIMA 공동대표)", 17], ["15:20–15:50", "특강 1 · 한국의 이주민 정책 변화", "송인선 대표 ((사)경기글로벌센터)", 23], ["16:00–17:30", "조별 토론 1 · 각자 사역소개 (어제·오늘)", "진행 오승재 공동대표", 35], ["19:00–21:00", "저녁집회 · 이주민 선교는 쉽고, 가볍고, 즐겁고, 행복해야 한다", "이영환 목사 (한밭장로교회 원로) · 마 12:28-30", 37]]], ["Day 2", "12. 9 (수)", [["07:00–07:30", "Morning Chapel", "허은열 목사", 39], ["09:00–10:30", "Session 1 · 발제 1 현지인 사역자 (오프너)", "사회 안드레 선교사", 42], ["", "└ 몽골 · 재한 몽골인 사역의 과거·현재·미래", "바이르마 목사 (몽골제자교회)", 43], ["", "└ 태국 · 이주민의 창으로 본 태국 이주민선교", "사만 목사 (권능태국인교회)", 51], ["", "└ 네팔 · 현대 재한 네팔 이주민의 심정에 다가가는 선교적 과제", "뻐비트라 목사 (주안장로교회)", 61], ["", "└ 베트남 · 이주민의 삶에서 발견한 목회와 선교, 함께 세워 가는 교회", "원주희 목사 (안양제일교회)", 73], ["", "└ 베트남 · 베트남 이주민 선교: 어제와 오늘 그리고 내일을 위한 준비", "최다니엘 목사 (VISTA 대표)", 91], ["10:30–12:00", "조별 토론 2 · 오늘 이주민 사역현실 – 문제와 비전", "", 105], ["14:00–16:00", "Session 2 · 발제 2 대상별 한국 사역자 (오프너)", "사회 안정호 공동대표", 106], ["", "└ 다문화가정 · 한국인의 창으로 본 한국이주민 선교", "안현숙 대표 (한국다문화건강가정지원협회)", 107], ["", "└ 유학생 · 한국인의 창으로 본 한국 이주민선교 (유학생 선교)", "정재훈 집사 (영락교회)", 115], ["", "└ 지역교회 · 이주의 하나님과 지역교회의 선교적 응답", "강채민 팀장 (오륜교회)", 123], ["", "└ 이주민 근로자 · 한국인의 창으로 본 이주민 근로자 선교", "정진학 목사 (화성 매향교회)", 129], ["", "└ 난민 · 한국인의 창으로 본 난민선교", "이호택 대표 ((사)피난처)", 137], ["16:00–17:30", "조별 토론 3 · 미래 방향", "", 147], ["19:00–21:00", "저녁집회", "이상진 회장 (KIMnet) · 행 2:5-11", 149]]], ["Day 3", "12. 10 (목)", [["07:00–07:30", "Morning Chapel", "정노화 선교사 · 히 12:1-2", 151], ["09:00–11:00", "Session 3 · 우리의 눈으로 미래를 본다 (오프너)", "사회 최고수 공동대표", 154], ["", "└ 정착 시대를 맞이하는 한국의 이주민선교 전략", "홍광표 사무총장 (KIMA)", 155], ["", "└ 우리의 눈으로 미래를 보는 이주민선교 · 몽골 이주민선교 30주년", "서기원 목사 (부천몽골교회)", 195], ["", "└ 우리의 눈으로 미래를 보는 이주민 선교 · 미래를 위한 제언", "문창선 대표 (위디선교회)", 203], ["11:00–12:30", "조별토론 결론 발표 · 영역별 / 대상별", "진행 오승재 공동대표", 210], ["12:30–12:50", "Wrap-Up · 기도 · 폐회", "남양규 상임대표", 215]]], ["찬양 악보", null, [[null, "찬양 악보 12곡 (10쪽)", "하늘의 문을 여소서 · 내 손을 주께 높이 듭니다 · 하나님의 부르심 · 완전하신 나의 주 · 더 원합니다 · 지금까지 지내온 것 · 주가 일하시네 · 아버지 당신의 마음 · 그 사랑 · 나의 가장 낮은 마음 · 하나님의 사랑을 · 주와 같이 길 가는 것", 217]]], ["부록", null, [[null, "비전과 사명", "", 227], [null, "임원단", "", 228], [null, "KIMA 홈페이지 안내 · 회원가입·혜택", "", 229], [null, "구글·기타 비영리 프로그램 · AI 홈페이지 · 미션펀드", "", 231], [null, "후원 안내", "", 233], [null, "메모 · 내지 광고 · 표3 · 표4", "", 235]]]];
+function mark(){var best=null;[].forEach.call(drawer.querySelectorAll('.toc'),function(e){e.classList.remove('cur');if(+e.lastChild.textContent<=bn(cur))best=e});if(best){best.classList.add('cur')}}
+TOC.forEach(function(g){
+  var h=document.createElement('div');h.className='tocH';
+  h.innerHTML='<b></b><span></span>';h.firstChild.textContent=g[0];h.lastChild.textContent=g[1]||'';
+  drawer.appendChild(h);
+  g[2].forEach(function(r){
+    var f=document.createElement('div');f.className='toc'+(r[1].indexOf('└')===0?' sub':'');
+    f.innerHTML='<em></em><div class="m"><div class="a"></div><div class="s"></div></div><b></b>';
+    f.children[0].textContent=r[0]||'';f.querySelector('.a').textContent=r[1];f.querySelector('.s').textContent=r[2]||'';f.children[2].textContent=r[3];
+    f.onclick=function(){var t=vidx(r[3]);if(useG&&t>0&&V[t-1]&&typeof V[t-1]==='string'&&V[t-1][0]==='g')t--;go(t);if(window.innerWidth<760)drawer.classList.remove('open');mark()};
+    drawer.appendChild(f);
+  });
+});
+
+function wide(){return (window.innerWidth-(document.body.classList.contains('tocopen')?480:0))>=1000 && !zoomed}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  // 펼침면: 표지(0)는 단독, 이후 (1,2),(3,4)...
+  cur=i; render();
+  try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
+}
+function render(){
+  var pages=[cur];
+  if(wide()&&cur>0){var left=cur%2===1?cur:cur-1;pages=[left];if(left+1<N)pages.push(left+1);cur=left}
+  stage.innerHTML='';
+  pages.forEach(function(i){var im=new Image();im.src=src(i);im.alt=titleOf(i);stage.appendChild(im)});
+  stage.classList.toggle('zoom',zoomed);
+  var last=pages[pages.length-1];
+  cnt.innerHTML=(pages.length>1?(pages[0]+1)+'–'+(last+1):(cur+1))+' / '+N+'<small>'+titleOf(cur)+'</small>';
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=last>=N-1;
+  mark();
+  // 다음 페이지 미리 읽기
+  [last+1,last+2].forEach(function(k){if(k<N)(new Image()).src=src(k)});
+  stage.scrollTo(0,0);
+}
+function step(d){
+  if(wide()&&cur>0){go(d>0?cur+2:cur-2)}else go(cur+d);
+}
+document.getElementById('prev').onclick=function(){step(-1)};
+document.getElementById('next').onclick=function(){step(1)};
+document.getElementById('first').onclick=function(){go(0)};
+document.getElementById('gtog').onclick=function(){var n=bn(cur);useG=!useG;buildV();N=V.length;this.textContent=useG?'간지 ✓':'간지 ✗';go(vidx(n))};
+document.getElementById('last').onclick=function(){go(N-1)};
+document.getElementById('thumbs').onclick=function(){drawer.classList.toggle('open');document.body.classList.toggle('tocopen',drawer.classList.contains('open'));mark();render()};
+document.getElementById('zoom').onclick=function(){zoomed=!zoomed;this.textContent=zoomed?'맞춤':'확대';render()};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='PageDown')step(1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='Escape')drawer.classList.remove('open');
+});
+// 터치 스와이프
+var sx=null;
+stage.addEventListener('touchstart',function(e){if(!zoomed)sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',function(e){
+  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>50)step(dx<0?1:-1);
+},{passive:true});
+window.addEventListener('resize',render);
+function fromHash(){var m=/^#p(\d+)$/.exec(location.hash);return m?parseInt(m[1],10)-1:0}
+window.addEventListener('hashchange',function(){go(fromHash())});
+go(fromHash());
+</script>
+</body>
+</html>
