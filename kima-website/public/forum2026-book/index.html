@@ -90,7 +90,7 @@ buildV();
 var N=V.length, cur=0, spread=false, zoomed=false;
 var stage=document.getElementById('stage'),cnt=document.getElementById('cnt'),drawer=document.getElementById('drawer');
 var pad=function(n){return (n<10?'0':'')+n};
-var src=function(i){var v=V[i];if(typeof v!=='number')return v==='b'?'pages/blank.jpg':'pages/'+v+'.jpg';return 'pages/p'+pad(v+1)+'.jpg'};
+var src=function(i){var v=V[i];if(typeof v!=='number')return v==='b'?'/forum2026-book/pages/blank.jpg':'/forum2026-book/pages/'+v+'.jpg';return '/forum2026-book/pages/p'+pad(v+1)+'.jpg'};
 
 (function(){
   var a=document.getElementById('pdf');
