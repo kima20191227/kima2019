@@ -56,9 +56,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // 책자 페이지 이미지는 최종본이라 오래 캐시 (교체 시 파일명을 바꾸거나 쿼리로 무효화)
+        // 책자 페이지 이미지: 교체 시 index.html의 VER 값을 바꿔 무효화. 캐시는 1시간으로 짧게
         source: '/forum2026-book/pages/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }],
       },
       {
         source: '/(.*)',
