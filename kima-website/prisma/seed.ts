@@ -45,10 +45,10 @@ type LeaderSeed = {
 
 const LEADERS: LeaderSeed[] = [
   // 고문·자문위원
-  { group: 'ADVISOR', order: 1,  title: '고문',    name: '허명호', org: '월드네이버 대표',                       position: '목사/선교사', email: 'hur0121@naver.com',         nations: '200개국 이주민 사역',       mission: '노동자, 이주 가정' },
+  { group: 'ADVISOR', order: 1,  title: '고문',    name: '허명호', org: '월드 네이버 대표',                       position: '목사/선교사', email: 'hur0121@naver.com',         nations: '200개국 이주민 사역',       mission: '노동자, 이주 가정' },
   { group: 'ADVISOR', order: 2,  title: '고문',    name: '정노화', org: '군포이주와다문화센터',                   position: '선교사',     phone: '010-3880-4980', email: 'pmf@naver.com', nations: '서울경기인천', mission: '이주노동자, 결혼이민자' },
   { group: 'ADVISOR', order: 3,  title: '자문위원', name: '신상록', org: '함께하는다문화네트워크 이사장',            position: '교장',       email: 'pc745745@nate.com',         nations: '이주민 자녀',               mission: '이주민 자녀 교육' },
-  { group: 'ADVISOR', order: 4,  title: '자문위원', name: '문창선', org: '위디선교회 대표' },
+  { group: 'ADVISOR', order: 4,  title: '자문위원', name: '문창선', org: '위디국제선교회 대표' },
   { group: 'ADVISOR', order: 5,  title: '자문위원', name: '허은열', org: '씨앗선교교회',                         position: '대표',       email: 'all4dcf@hanmail.net',        nations: '다국적',                    mission: '노동자, 유학생, 이주 가정, 무슬림, 난민' },
   { group: 'ADVISOR', order: 6,  title: '자문위원', name: '서기원', org: '부천몽골교회',                         position: '담임목사',    email: 'Worldfamily333@gmail.com',   nations: '몽골',                      mission: '노동자, 유학생, 이주 가정' },
   { group: 'ADVISOR', order: 7,  title: '자문위원', name: '이승주', org: '탄자니아 선교사 / 귀국 후 이주민지원사역', position: '선교사',     email: 'kkamjwi@gmail.com',         nations: '탄자니아, 중동',            mission: '노동자, 유학생' },
