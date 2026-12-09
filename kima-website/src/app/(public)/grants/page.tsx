@@ -1,13 +1,24 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
+import { auth } from '@/lib/auth'
 import { GrantBoard } from '@/components/grants/GrantBoard'
 import { formatKoreanDate, grantData, todayKst } from '@/lib/grants'
 
 export const metadata: Metadata = {
   title: '공모사업 | KIMA',
-  description: '이주민·다문화 사역 단체가 참고할 수 있는 공모사업 정보를 모았습니다.',
+  description: '이주민·다문화 사역 단체가 참고할 수 있는 공모사업 정보 (회원 전용)',
+  // 회원 전용 자료이므로 검색에 노출하지 않는다
+  robots: { index: false, follow: false },
 }
 
-export default function GrantsPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function GrantsPage() {
+  const session = await auth()
+  if (!session?.user) {
+    redirect('/auth/login?callbackUrl=/grants')
+  }
+
   return (
     <div className="min-h-screen bg-[#F8F9FA]">
       <div className="bg-[#1B3A6B] text-white py-12 px-4">

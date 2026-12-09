@@ -35,7 +35,7 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   { href: '/network/news', label: '이주민 뉴스' },
-  { href: '/grants', label: '공모사업' },
+  { href: '/grants', label: '공모사업', minWeight: 1 },
   {
     href: '/network',
     label: '네트워크 사역',
