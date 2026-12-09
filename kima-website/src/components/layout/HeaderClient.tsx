@@ -34,8 +34,14 @@ const NAV_ITEMS: NavItem[] = [
       { href: '/about/leadership', label: '임원단 소개',      desc: '4기 임원단 및 위원장' },
     ],
   },
-  { href: '/network/news', label: '이주민 뉴스' },
-  { href: '/statistics', label: '이주민 통계' },
+  {
+    href: '/network/news',
+    label: '이주민 뉴스·통계',
+    children: [
+      { href: '/network/news', label: '이주민 뉴스',  desc: '이주민 관련 주요 뉴스·정책 소식' },
+      { href: '/statistics',   label: '이주민 통계',  desc: '체류·지역별 외국인주민·이주배경 학생 통계' },
+    ],
+  },
   { href: '/grants', label: '공모사업', minWeight: 1 },
   {
     href: '/network',
