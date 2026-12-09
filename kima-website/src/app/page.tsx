@@ -64,7 +64,7 @@ export default async function HomePage() {
     prisma.event.findMany({ where: { scheduledAt: { gte: new Date() } }, orderBy: { scheduledAt: 'asc' }, take: 4 }).catch(() => []),
     // 이주민 사역자료
     prisma.resource.findMany({ where: { section: 'MINISTRY' }, orderBy: { createdAt: 'desc' }, take: 4, select: { id: true, title: true, description: true, fileType: true, thumbnail: true, driveUrl: true, accessLevel: true, createdAt: true } }).catch(() => []),
-    // 이주민 관련 뉴스
+    // 이주민 뉴스
     prisma.news.findMany({ where: { isVisible: true }, orderBy: { publishedAt: 'desc' }, take: 4, select: { id: true, title: true, sourceName: true, sourceUrl: true, publishedAt: true, category: true } }).catch(() => []),
     // 팝업 배너 (서버 조회 → LCP·CLS 개선)
     prisma.popup.findMany({
@@ -246,7 +246,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. 최신 사역 소식(좌) + 이주민 관련 뉴스(우) */}
+      {/* 4. 최신 사역 소식(좌) + 이주민 뉴스(우) */}
       <section className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -305,7 +305,7 @@ export default async function HomePage() {
               )}
             </div>
 
-            {/* 오른쪽 — 이주민 관련 뉴스 */}
+            {/* 오른쪽 — 이주민 뉴스 */}
             <div className="flex flex-col">
               <div className="mb-5">
                 {/* 왼쪽 'KIMA' 라벨 높이(text-xs + mb-1 ≈ 20px)와 맞추는 spacer */}
@@ -313,7 +313,7 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-1 h-6 rounded-full bg-[#C8922A] inline-block" />
-                    <h2 className="text-xl font-bold text-[#1B3A6B]">이주민 관련 뉴스</h2>
+                    <h2 className="text-xl font-bold text-[#1B3A6B]">이주민 뉴스</h2>
                   </div>
                   <Link href="/network/news" className="text-sm text-[#1B3A6B] font-medium hover:underline">
                     더 보기 →
