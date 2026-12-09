@@ -2,7 +2,7 @@ import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { MemberWriteButton } from '@/components/story/MemberWriteButton'
 import type { Metadata } from 'next'
-import { convertDriveUrl } from '@/lib/utils'
+import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 
 export const revalidate = 1800
 
@@ -70,7 +70,7 @@ export default async function ColumnsPage() {
                       <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-gray-100">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={convertDriveUrl(col.thumbnail)}
+                          src={convertDriveUrl(col.thumbnail, DRIVE_SIZE.icon)}
                           alt={col.title}
                           className="w-full h-full object-cover"
                         />

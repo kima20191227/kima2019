@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { parseVideoUrl } from '@/lib/videoUtils'
-import { convertDriveUrl } from '@/lib/utils'
+import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 
 export interface FieldStoryItem {
   id: string
@@ -118,9 +118,9 @@ function StoryCard({ story, onPlayVideo }: StoryCardProps) {
 
   // 썸네일 우선순위: story.thumbnail > YouTube 썸네일 > 첫 번째 이미지
   const thumbSrc =
-    (story.thumbnail ? convertDriveUrl(story.thumbnail) : '') ||
+    (story.thumbnail ? convertDriveUrl(story.thumbnail, DRIVE_SIZE.thumb) : '') ||
     videoInfo?.thumbnailUrl ||   // Vimeo·GDrive는 '' → 다음으로 fallthrough
-    (story.images[0] ? convertDriveUrl(story.images[0]) : '') ||
+    (story.images[0] ? convertDriveUrl(story.images[0], DRIVE_SIZE.thumb) : '') ||
     null
 
   const dateStr = new Date(story.createdAt).toLocaleDateString('ko-KR')

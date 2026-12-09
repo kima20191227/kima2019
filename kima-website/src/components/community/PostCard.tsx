@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import type { PostType } from '@prisma/client'
-import { convertDriveUrl } from '@/lib/utils'
+import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 
 type PostWithRelations = {
   id: string
@@ -73,7 +73,7 @@ export function PostCard({ post, categoryType, canManage }: PostCardProps) {
       {firstImage && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={convertDriveUrl(firstImage.url)}
+          src={convertDriveUrl(firstImage.url, DRIVE_SIZE.icon)}
           alt={firstImage.name}
           className="w-14 h-14 object-cover rounded-lg flex-shrink-0"
         />

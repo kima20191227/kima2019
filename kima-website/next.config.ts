@@ -61,6 +61,12 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }],
       },
       {
+        // 정적 이미지: Vercel 은 public/_headers 를 읽지 않으므로 여기서 캐시 기간을 지정한다.
+        // 파일명이 해시가 아니라서 교체 시 최대 1일 늦게 반영될 수 있다 (stale-while-revalidate 로 그 뒤엔 백그라운드 갱신).
+        source: '/images/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
         source: '/(.*)',
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },

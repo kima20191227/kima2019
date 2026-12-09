@@ -297,7 +297,7 @@ export function HeaderClient() {
           <div className="flex items-center justify-between px-4 h-16 border-b border-gray-100 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/kima-logo.png"
+              src="/images/kima-logo-header.webp"
               alt="KIMA"
               className="h-11 w-auto cursor-pointer"
               onClick={() => { setMobileOpen(false); router.push('/') }}

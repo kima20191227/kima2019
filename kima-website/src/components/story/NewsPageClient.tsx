@@ -4,7 +4,7 @@ import { useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
-import { convertDriveUrl } from '@/lib/utils'
+import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 import { uploadResourceFile } from '@/lib/uploadClient'
 
 export interface NewsItem {
@@ -26,7 +26,7 @@ function getYoutubeId(url: string): string | null {
 }
 
 function getThumb(item: NewsItem): string | null {
-  if (item.thumbnail) return convertDriveUrl(item.thumbnail)
+  if (item.thumbnail) return convertDriveUrl(item.thumbnail, DRIVE_SIZE.thumb)
   if (item.videoUrls.length > 0) {
     const id = getYoutubeId(item.videoUrls[0])
     if (id) return `https://img.youtube.com/vi/${id}/hqdefault.jpg`

@@ -9,7 +9,7 @@ const SLIDES = [
   {
     id: 2,
     type: 'image' as const,
-    image: 'https://i.imgur.com/f3hqL8I.jpg',
+    image: '/images/hero/hero-1.webp',
     badge: '제4차 KIMA 포럼 2025',
     title: '전국 이주민 사역자가\n한 자리에',
     desc: '전국 각지의 이주민 선교 사역자들이 모여 소통하고 협력하며 이주민 선교의 미래를 함께 그립니다.',
@@ -17,7 +17,7 @@ const SLIDES = [
   {
     id: 3,
     type: 'image' as const,
-    image: 'https://i.imgur.com/fLwoAjH.jpg',
+    image: '/images/hero/hero-2.webp',
     badge: 'KIMA Listening Call & Forum',
     title: '현장의 목소리를\n함께 나누다',
     desc: '분과별 토의와 분기별 리스닝콜을 통해 전국 사역자들이 현장 경험과 지혜를 나눕니다.',
@@ -25,7 +25,7 @@ const SLIDES = [
   {
     id: 4,
     type: 'image' as const,
-    image: 'https://i.imgur.com/pGWksJM.jpg',
+    image: '/images/hero/hero-3.webp',
     badge: '400만 이주민 시대를 향한 KIMA의 비전',
     title: '연결·기록·가시화·\n후원으로 이어주는',
     desc: '다양한 언어권과 지역의 사역자들이 협력하여 이주민들에게 복음과 사랑을 전합니다.',

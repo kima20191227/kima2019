@@ -16,7 +16,7 @@ type CategorySummary = {
   officerQr: string | null
   createdAt: Date
 }
-import { cn, convertDriveUrl } from '@/lib/utils'
+import { cn, convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 
 const TAB_CONFIG: Array<{ key: CategoryType; label: string; urlKey: string }> = [
   { key: 'LANGUAGE', label: '언어권별', urlKey: 'language' },
@@ -139,7 +139,7 @@ export function CommunityTabs({ categories }: CommunityTabsProps) {
                 cat.flag ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={convertDriveUrl(cat.flag)}
+                    src={convertDriveUrl(cat.flag, DRIVE_SIZE.icon)}
                     alt={`${cat.name} 국기`}
                     className="w-14 h-10 object-cover rounded shadow-sm"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}

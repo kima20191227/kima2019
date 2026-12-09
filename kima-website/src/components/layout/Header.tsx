@@ -13,10 +13,11 @@ export function Header() {
           {/* Logo — 서버에서 렌더, JS 불필요 */}
           <Link href="/" className="flex items-center shrink-0">
             <Image
-              src="/images/kima-logo.png"
+              src="/images/kima-logo-header.webp"
               alt="KIMA 한국이주민선교연합회"
               width={200}
               height={70}
+              unoptimized
               className="h-9 md:h-[4.5rem] w-auto"
               priority
             />
