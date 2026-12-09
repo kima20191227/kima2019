@@ -44,6 +44,7 @@ export function revalidateStories() {
 export function revalidateDirectory() {
   revalidateHome()
   revalidate('/directory')
+  revalidate('/statistics') // 통계 화면의 '회원단체 수' 겹쳐보기
 }
 
 /** Q&A 질문·답변을 바꿨을 때 */
