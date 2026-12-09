@@ -91,6 +91,8 @@ export default async function ForumPage() {
         : { text: '마감', tone: BADGE_OFF },
     },
     { icon: '📖', label: '포럼 책자', href: '/forum2026/book' },
+    // 로그인 회원 전용 (비로그인은 로그인 화면으로 이동). 마지막 항목은 한 줄 전체로 표시한다
+    { icon: '🎓', label: '특강·발표 자료', href: '/forum2026/lecture', badge: { text: '회원 전용', tone: BADGE_OFF } },
   ]
 
   return (
@@ -128,7 +130,7 @@ export default async function ForumPage() {
           </div>
           <ul className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-gray-100">
             {menuItems.map((item) => (
-              <li key={item.label} className="bg-white">
+              <li key={item.label} className="bg-white last:col-span-2 sm:last:col-span-4">
                 <a
                   href={item.href}
                   className="flex h-full flex-col items-center justify-center gap-1 px-3 py-5 text-center hover:bg-[#F8F9FA] transition-colors"

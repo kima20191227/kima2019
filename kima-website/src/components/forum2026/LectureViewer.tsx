@@ -1,9 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { LECTURE_SLIDE_COUNT, lectureFileUrl, lectureSlideName } from '@/lib/forumLecture'
+import { lectureFileUrl, lectureSlideName } from '@/lib/forumLecture'
 
-export function LectureViewer() {
+const slideUrl = (slug: string, n: number) => lectureFileUrl(slug, lectureSlideName(n))
+
+export function LectureViewer({ slug, slideCount }: { slug: string; slideCount: number }) {
+  const LECTURE_SLIDE_COUNT = slideCount
   const [index, setIndex] = useState(0)
   const [failed, setFailed] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -24,9 +27,9 @@ export function LectureViewer() {
     window.history.replaceState(null, '', `#${index + 1}`)
     // 다음 장 미리 읽기
     for (const k of [index + 1, index + 2]) {
-      if (k <= last) new Image().src = lectureFileUrl(lectureSlideName(k + 1))
+      if (k <= last) new Image().src = slideUrl(slug, k + 1)
     }
-  }, [index, last])
+  }, [index, last, slug])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -67,7 +70,7 @@ export function LectureViewer() {
           // eslint-disable-next-line @next/next/no-img-element -- 로그인 확인 후 서명 주소로 넘어가는 비공개 이미지라 next/image 최적화를 쓰지 않는다
           <img
             key={index}
-            src={lectureFileUrl(lectureSlideName(index + 1))}
+            src={slideUrl(slug, index + 1)}
             alt={`특강 슬라이드 ${index + 1} / ${LECTURE_SLIDE_COUNT}`}
             className="w-full h-full object-contain"
             draggable={false}
