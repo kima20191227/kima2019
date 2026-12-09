@@ -29,7 +29,7 @@ export default auth((req) => {
     }
   }
 
-  if (pathname.startsWith('/legal/sources')) {
+  if (pathname.startsWith('/legal/sources') || pathname.startsWith('/forum2026/lecture')) {
     if (!isLoggedIn) {
       return NextResponse.redirect(new URL(`/auth/login?callbackUrl=${pathname}`, req.url))
     }
@@ -54,5 +54,5 @@ export default auth((req) => {
 })
 
 export const config = {
-  matcher: ['/admin/:path*', '/community/:path*', '/network/:path*', '/resources/:path*', '/member/:path*', '/legal/sources/:path*'],
+  matcher: ['/admin/:path*', '/community/:path*', '/network/:path*', '/resources/:path*', '/member/:path*', '/legal/sources/:path*', '/forum2026/lecture/:path*'],
 }

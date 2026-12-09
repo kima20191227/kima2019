@@ -54,3 +54,6 @@ public/*.xls
 
 .claude/settings.local.json
 .bkit/state/
+
+# 포럼 특강 변환 산출물 (비공개 버킷에 업로드용, 커밋 금지)
+/.forum-lecture-build

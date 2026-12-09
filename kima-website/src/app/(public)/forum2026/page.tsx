@@ -64,6 +64,7 @@ const PAGE_NAV = [
   { href: '#missionfund', label: '미션펀드 후원' },
   { href: '#survey', label: '피드백 설문' },
   { href: '/forum2026/book', label: '책자 보기' },
+  { href: '/forum2026/lecture', label: '특강 자료' },
 ]
 
 export default async function Forum2026Page() {
