@@ -154,45 +154,6 @@
       "scale": "1인 최대 300만원 의료비",
       "link": "https://change.beautifulfund.org/13401/",
       "warning": "단체 공모 아님, 개인 신청 사업입니다."
-    },
-    {
-      "id": "mois-nonprofit-2027",
-      "title": "행정안전부 2027 비영리민간단체 지원사업",
-      "organizer": "행정안전부",
-      "status": "upcoming",
-      "expectedPeriod": "2026년 12월 (2026-12-09 기준 아직 공고 없음)"
-    },
-    {
-      "id": "seoul-gender-equality-fund-2027",
-      "title": "서울특별시 2027 양성평등 가족 기금지원 사업",
-      "organizer": "서울특별시",
-      "status": "upcoming",
-      "expectedPeriod": "2027년 1월",
-      "scale": "과거 총 5.5억원, 사업별 최대 3천만원"
-    },
-    {
-      "id": "seoul-nonprofit-public-2027",
-      "title": "서울특별시 2027 비영리민간단체 공익활동지원사업",
-      "organizer": "서울특별시",
-      "status": "upcoming",
-      "expectedPeriod": "2027년 1~2월",
-      "scale": "과거 총 8.7억원, 단체당 최대 3천만원"
-    },
-    {
-      "id": "gyeonggi-koryo-2027",
-      "title": "경기도 2027 고려인 동포 정착지원 사업",
-      "organizer": "경기도 이민사회지원과",
-      "status": "upcoming",
-      "expectedPeriod": "2027년 1~2월",
-      "scale": "과거 총 1.6억원, 단체당 최대 3천만원",
-      "contact": "031-8030-4692"
-    },
-    {
-      "id": "overseas-koreans-settlement-2027",
-      "title": "재외동포청 2027 지역별 재외동포 정착지원 본공모",
-      "organizer": "재외동포청",
-      "status": "upcoming",
-      "expectedPeriod": "2027년 2월"
     }
   ],
   "notices": [

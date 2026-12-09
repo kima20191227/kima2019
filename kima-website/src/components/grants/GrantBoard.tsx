@@ -70,7 +70,7 @@ export function GrantBoard({ grants, initialToday }: { grants: Grant[]; initialT
     <div>
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between mb-6">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="상태 필터">
-          {FILTERS.map((f) => (
+          {FILTERS.filter((f) => f.key === 'all' || counts[f.key] > 0).map((f) => (
             <button
               key={f.key}
               type="button"
