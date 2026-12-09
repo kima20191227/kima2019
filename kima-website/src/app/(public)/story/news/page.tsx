@@ -1,12 +1,14 @@
 import { prisma } from '@/lib/prisma'
 import type { Metadata } from 'next'
 import { NewsPageClient } from '@/components/story/NewsPageClient'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
 export const metadata: Metadata = { title: 'KIMA 보도자료 | KIMA' }
 
 export default async function NewsPage() {
+  await ensureDbOrDynamic()
   const news = await prisma.story.findMany({
     where: { type: 'NEWS', isPublished: true, status: 'APPROVED' },
     orderBy: { publishedAt: 'desc' },

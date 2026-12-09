@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { MemberWriteButton } from '@/components/story/MemberWriteButton'
 import type { Metadata } from 'next'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 }
 
 export default async function RestWalkPage() {
+  await ensureDbOrDynamic()
   const stories = await prisma.story.findMany({
     where: { type: 'REST_WALK', isPublished: true, status: 'APPROVED' },
     orderBy: { createdAt: 'desc' },

@@ -2,12 +2,14 @@ import { prisma } from '@/lib/prisma'
 import type { Metadata } from 'next'
 import { FieldStoryGrid, type FieldStoryItem } from '@/components/story/FieldStoryGrid'
 import { MemberWriteButton } from '@/components/story/MemberWriteButton'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
 export const metadata: Metadata = { title: '사역현장 이야기 | KIMA' }
 
 export default async function FieldStoryPage() {
+  await ensureDbOrDynamic()
   const raw = await prisma.story.findMany({
     where: { type: 'FIELD_STORY', isPublished: true, status: 'APPROVED' },
     orderBy: { createdAt: 'desc' },

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { MemberWriteButton } from '@/components/story/MemberWriteButton'
 import { LoginPromptBanner } from '@/components/story/LoginPromptBanner'
 import type { Metadata } from 'next'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default async function QnaPage() {
+  await ensureDbOrDynamic()
   const questions = await prisma.question.findMany({
     where: { isPublished: true },
     select: {

@@ -5,12 +5,14 @@ import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 import { OfficerWriteButton } from '@/components/story/OfficerWriteButton'
 import { MediaCardActions } from '@/components/story/MediaCardActions'
 import type { Metadata } from 'next'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
 export const metadata: Metadata = { title: '행사 사진&영상 | KIMA' }
 
 export default async function MediaPage() {
+  await ensureDbOrDynamic()
   const events = await prisma.story.findMany({
     where: { type: 'EVENT_MEDIA', isPublished: true, status: 'APPROVED' },
     orderBy: { publishedAt: 'desc' },

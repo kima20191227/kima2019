@@ -6,6 +6,7 @@ import { PopupBanner } from '@/components/home/PopupBanner'
 import { CounterSection } from '@/components/home/CounterSection'
 import { prisma } from '@/lib/prisma'
 import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 300
 
@@ -28,6 +29,7 @@ function getStoryThumb(story: {
 }
 
 export default async function HomePage() {
+  await ensureDbOrDynamic()
   const [
     storyRows, statRows,
     columnStories,

@@ -4,12 +4,14 @@ import Image from 'next/image'
 import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 import { MemberWriteButton } from '@/components/story/MemberWriteButton'
 import type { Metadata } from 'next'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
 export const metadata: Metadata = { title: '이주민 사역안내 | KIMA' }
 
 export default async function EventPromoPage() {
+  await ensureDbOrDynamic()
   const stories = await prisma.story.findMany({
     where: { type: 'EVENT_PROMO', isPublished: true, status: 'APPROVED' },
     orderBy: { createdAt: 'desc' },

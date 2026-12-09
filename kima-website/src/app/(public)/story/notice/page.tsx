@@ -2,11 +2,13 @@ import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { OfficerWriteButton } from '@/components/story/OfficerWriteButton'
 import type { Metadata } from 'next'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 export const metadata: Metadata = { title: '공지사항 | KIMA' }
 
 export default async function NoticePage() {
+  await ensureDbOrDynamic()
   const notices = await prisma.story.findMany({
     where: { type: 'NOTICE', isPublished: true, status: 'APPROVED' },
     orderBy: { createdAt: 'desc' },

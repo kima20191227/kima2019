@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { MemberWriteButton } from '@/components/story/MemberWriteButton'
 import type { Metadata } from 'next'
 import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
+import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
 
 export const revalidate = 1800
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ColumnsPage() {
+  await ensureDbOrDynamic()
   const columns = await prisma.columnPost.findMany({
     where: { isPublished: true },
     select: {
