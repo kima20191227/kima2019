@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { hasAdminMenu } from '@/lib/adminAccess'
 import { prisma } from '@/lib/prisma'
 import { resourceSchema } from '@/schemas/resource.schema'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 export async function POST(request: NextRequest) {
   try {
@@ -29,6 +30,7 @@ export async function POST(request: NextRequest) {
         uploadedById: session?.user?.id,
       },
     })
+    revalidateHome()
     return NextResponse.json({ resource }, { status: 201 })
   } catch {
     return NextResponse.json({ error: '자료 등록 중 오류가 발생했습니다.' }, { status: 500 })

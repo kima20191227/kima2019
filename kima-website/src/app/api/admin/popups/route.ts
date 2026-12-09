@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { hasAdminMenu } from '@/lib/adminAccess'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 const popupSchema = z.object({
   title: z.string().min(1, '제목을 입력해주세요').max(100),
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
         endAt: new Date(endAt),
       },
     })
+    revalidateHome()
     return NextResponse.json({ popup }, { status: 201 })
   } catch {
     return NextResponse.json({ error: '팝업 생성 중 오류가 발생했습니다.' }, { status: 500 })

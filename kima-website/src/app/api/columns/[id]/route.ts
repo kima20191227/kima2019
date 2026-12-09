@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { columnPostSchema } from '@/schemas/column-post.schema'
 import { sanitizeRichHtml } from '@/lib/sanitizeHtml'
 import type { UserRole } from '@prisma/client'
+import { revalidateStories } from '@/lib/revalidatePublic'
 
 export async function GET(
   _request: NextRequest,
@@ -72,6 +73,7 @@ export async function PATCH(
         ...(parsed.data.tags !== undefined && { tags: parsed.data.tags }),
       },
     })
+    revalidateStories()
 
     return NextResponse.json({ column: updated })
   } catch {
@@ -104,6 +106,7 @@ export async function DELETE(
     }
 
     await prisma.columnPost.delete({ where: { id } })
+    revalidateStories()
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: '칼럼 삭제 중 오류가 발생했습니다.' }, { status: 500 })

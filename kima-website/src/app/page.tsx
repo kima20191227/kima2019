@@ -5,10 +5,12 @@ import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { PopupBanner } from '@/components/home/PopupBanner'
 import { CounterSection } from '@/components/home/CounterSection'
 import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
 import { convertDriveUrl } from '@/lib/utils'
 
 export const revalidate = 300
+
+type StoryRow = { id: string; title: string; type: string; createdAt: Date }
+type StatRow = { orgs: number; members: number; resources: number }
 
 function getStoryThumb(story: {
   thumbnail?: string | null
@@ -27,32 +29,37 @@ function getStoryThumb(story: {
 
 export default async function HomePage() {
   const [
-    session,
-    notices, newsStories, eventPromos,
-    fieldStories, prayerStories, restStories, columnStories,
+    storyRows, statRows,
+    columnStories,
     eventMedia,
-    dbEvents, orgCount, memberCount, resourceCount,
+    dbEvents,
     ministryResources,
     recentNews,
     popups,
   ] = await Promise.all([
-    auth().catch(() => null),
-    // 3단 게시판
-    prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'NOTICE'      }, orderBy: { createdAt: 'desc' }, take: 5, select: { id: true, title: true, createdAt: true } }).catch(() => []),
-    prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'NEWS'        }, orderBy: { createdAt: 'desc' }, take: 5, select: { id: true, title: true, createdAt: true } }).catch(() => []),
-    prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'EVENT_PROMO' }, orderBy: { createdAt: 'desc' }, take: 5, select: { id: true, title: true, createdAt: true } }).catch(() => []),
-    // 현장스토리 4종
-    prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'FIELD_STORY'    }, orderBy: { createdAt: 'desc' }, take: 3, select: { id: true, title: true, createdAt: true } }).catch(() => []),
-    prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'PRAYER_REQUEST' }, orderBy: { createdAt: 'desc' }, take: 3, select: { id: true, title: true, createdAt: true } }).catch(() => []),
-    prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'REST_WALK'      }, orderBy: { createdAt: 'desc' }, take: 3, select: { id: true, title: true, createdAt: true } }).catch(() => []),
+    // 3단 게시판(공지·보도·행사안내) + 현장스토리 3종을 한 번에 — 종류별 최신 N개 (쿼리 6개 → 1개)
+    prisma.$queryRaw<StoryRow[]>`
+      SELECT id, title, type::text AS type, "createdAt" FROM (
+        SELECT id, title, type, "createdAt",
+               ROW_NUMBER() OVER (PARTITION BY type ORDER BY "createdAt" DESC) AS rn
+        FROM "Story"
+        WHERE "isPublished" = true AND status = 'APPROVED'
+          AND type IN ('NOTICE','NEWS','EVENT_PROMO','FIELD_STORY','PRAYER_REQUEST','REST_WALK')
+      ) t
+      WHERE (type::text IN ('NOTICE','NEWS','EVENT_PROMO') AND rn <= 5)
+         OR (type::text IN ('FIELD_STORY','PRAYER_REQUEST','REST_WALK') AND rn <= 3)
+    `.catch(() => [] as StoryRow[]),
+    // 통계 숫자 3개를 한 번에 (쿼리 3개 → 1개)
+    prisma.$queryRaw<StatRow[]>`
+      SELECT (SELECT COUNT(*) FROM "Organization" WHERE "isPublic" = true)::int AS orgs,
+             (SELECT COUNT(*) FROM "User")::int AS members,
+             (SELECT COUNT(*) FROM "Resource")::int AS resources
+    `.catch(() => [] as StatRow[]),
     prisma.columnPost.findMany({ where: { isPublished: true }, orderBy: { createdAt: 'desc' }, take: 3, select: { id: true, title: true, createdAt: true } }).catch(() => []),
     // 사진 갤러리
     prisma.story.findMany({ where: { isPublished: true, status: 'APPROVED', type: 'EVENT_MEDIA' }, orderBy: { createdAt: 'desc' }, take: 4, select: { id: true, title: true, thumbnail: true, images: true, videoUrls: true } }).catch(() => []),
     // 일정·통계
     prisma.event.findMany({ where: { scheduledAt: { gte: new Date() } }, orderBy: { scheduledAt: 'asc' }, take: 4 }).catch(() => []),
-    prisma.organization.count({ where: { isPublic: true } }).catch(() => 0),
-    prisma.user.count().catch(() => 0),
-    prisma.resource.count().catch(() => 0),
     // 이주민 사역자료
     prisma.resource.findMany({ where: { section: 'MINISTRY' }, orderBy: { createdAt: 'desc' }, take: 4, select: { id: true, title: true, description: true, fileType: true, thumbnail: true, driveUrl: true, accessLevel: true, createdAt: true } }).catch(() => []),
     // 이주민 관련 뉴스
@@ -64,6 +71,18 @@ export default async function HomePage() {
       select: { id: true, title: true, body: true, imageUrl: true, imageWidth: true, youtubeId: true, linkUrl: true, linkLabel: true },
     }).catch(() => []),
   ])
+
+  const pickStories = (type: string) =>
+    storyRows.filter((r) => r.type === type).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+  const notices = pickStories('NOTICE')
+  const newsStories = pickStories('NEWS')
+  const eventPromos = pickStories('EVENT_PROMO')
+  const fieldStories = pickStories('FIELD_STORY')
+  const prayerStories = pickStories('PRAYER_REQUEST')
+  const restStories = pickStories('REST_WALK')
+  const orgCount = statRows[0]?.orgs ?? 0
+  const memberCount = statRows[0]?.members ?? 0
+  const resourceCount = statRows[0]?.resources ?? 0
 
   const stats = [
     { label: '가입 단체',     value: orgCount > 0      ? `${orgCount}+`      : '120+',  unit: '개' },
@@ -96,7 +115,7 @@ export default async function HomePage() {
       <PopupBanner popups={popups} />
 
       {/* 1. 히어로 슬라이드 */}
-      <HeroCarousel isLoggedIn={!!session?.user} />
+      <HeroCarousel />
 
       {/* 2. 숫자 카운터 */}
       <CounterSection stats={stats} />

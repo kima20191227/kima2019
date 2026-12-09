@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 const FALLBACK_IMAGES = [
   '/images/church_1.jpg',
@@ -36,6 +37,7 @@ export async function POST(_req: NextRequest) {
     assigned++
   }
 
+  revalidateDirectory()
   return NextResponse.json({
     assigned,
     message: `${assigned}개 단체에 기본 이미지를 할당했습니다.`,

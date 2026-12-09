@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { hasAdminMenu } from '@/lib/adminAccess'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 const patchSchema = z.object({
   title: z.string().min(1).max(100).optional(),
@@ -42,6 +43,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         ...(endAt ? { endAt: new Date(endAt) } : {}),
       },
     })
+    revalidateHome()
     return NextResponse.json({ popup })
   } catch {
     return NextResponse.json({ error: '팝업 수정 중 오류가 발생했습니다.' }, { status: 500 })
@@ -55,6 +57,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     }
     const { id } = await params
     await prisma.popup.delete({ where: { id } })
+    revalidateHome()
     return NextResponse.json({ ok: true })
   } catch {
     return NextResponse.json({ error: '팝업 삭제 중 오류가 발생했습니다.' }, { status: 500 })

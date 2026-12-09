@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { runNewsCollection } from '@/lib/collectNews'
 import { cfEnv } from '@/lib/cfEnv'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -25,6 +26,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const result = await runNewsCollection()
+    revalidateHome()
     return NextResponse.json(result)
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)

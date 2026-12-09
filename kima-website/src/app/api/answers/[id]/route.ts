@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidateQna } from '@/lib/revalidatePublic'
 import { answerSchema } from '@/schemas/answer.schema'
 import type { UserRole } from '@prisma/client'
 
@@ -44,6 +45,7 @@ export async function PATCH(
         ...(parsed.data.attachments !== undefined && { attachments: parsed.data.attachments }),
       },
     })
+    revalidateQna()
 
     return NextResponse.json({ answer: updated })
   } catch {
@@ -87,6 +89,7 @@ export async function DELETE(
         data: { status: 'PENDING' },
       })
     }
+    revalidateQna()
 
     return NextResponse.json({ success: true })
   } catch {

@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { createAdminClient } from '@/lib/supabase'
 import { addressToKimaRegion } from '@/lib/normalizeKoreanAddress'
 import orgsData from '@/data/gmfsns_orgs.json'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 interface RawOrg {
   id: number
@@ -115,6 +116,7 @@ export async function POST(_req: NextRequest) {
     }
   }
 
+  revalidateDirectory()
   return NextResponse.json({
     message: `Import complete: ${imported} imported, ${failed} failed`,
     imported,

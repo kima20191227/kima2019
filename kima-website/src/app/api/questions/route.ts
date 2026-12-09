@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { questionSchema } from '@/schemas/question.schema'
 import type { UserRole } from '@prisma/client'
+import { revalidateQna } from '@/lib/revalidatePublic'
 
 const ROLE_WEIGHT: Record<UserRole, number> = { MEMBER: 1, PREMIUM: 2, OFFICER: 3, ADMIN: 4 }
 
@@ -55,6 +56,7 @@ export async function POST(request: NextRequest) {
         authorId: session.user.id,
       },
     })
+    revalidateQna()
 
     return NextResponse.json({ question }, { status: 201 })
   } catch {

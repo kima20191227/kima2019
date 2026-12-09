@@ -6,6 +6,7 @@ import { sendEmail, organizationApprovedEmailHtml } from '@/lib/email'
 import { geocodeAddress } from '@/lib/kakaoGeocoding'
 import { addressToKimaRegion } from '@/lib/normalizeKoreanAddress'
 import { z } from 'zod/v4'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -15,6 +16,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     }
     const { id } = await params
     await prisma.organization.delete({ where: { id } })
+    revalidateDirectory()
     return NextResponse.json({ message: '단체가 삭제되었습니다.' })
   } catch {
     return NextResponse.json({ error: '삭제 중 오류가 발생했습니다.' }, { status: 500 })
@@ -69,6 +71,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         where: { id },
         data: { isPublic: true, ...coordsData },
       })
+      revalidateDirectory()
 
       // 단체 이메일이 있으면 승인 알림 발송
       if (org.email) {
@@ -84,6 +87,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
     // reject: delete the organization record
     await prisma.organization.delete({ where: { id } })
+    revalidateDirectory()
     return NextResponse.json({ message: '반려 처리되었습니다.' })
   } catch {
     return NextResponse.json({ error: '처리 중 오류가 발생했습니다.' }, { status: 500 })
@@ -131,6 +135,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
         ...(d.isPublic !== undefined ? { isPublic: d.isPublic } : {}),
       },
     })
+    revalidateDirectory()
 
     return NextResponse.json({ org })
   } catch {

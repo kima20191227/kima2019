@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidateStories } from '@/lib/revalidatePublic'
 
 // 4기 이취임식 사진 (public/images/4th_picture/ 폴더)
 const IMAGES_4TH = [
@@ -70,6 +71,7 @@ export async function POST() {
       isPublished:   true,
     },
   })
+  revalidateStories()
 
   return NextResponse.json({ message: '4기 이취임식 갤러리가 등록되었습니다.', id: story.id }, { status: 201 })
 }

@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { normalizeKoreanAddress } from '@/lib/normalizeKoreanAddress'
 import { ORG_REGIONS } from '@/schemas/organization.schema'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 /**
  * POST /api/admin/normalize-addresses
@@ -73,6 +74,7 @@ export async function POST() {
       skipped++
     }
 
+    revalidateDirectory()
     return NextResponse.json({ updated, skipped, failed, total: orgs.length })
   } catch (e) {
     console.error('[normalize-addresses] unexpected error:', e)

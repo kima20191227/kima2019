@@ -1,14 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { auth } from '@/lib/auth'
 import { HeaderClient } from './HeaderClient'
 
-export async function Header() {
-  const session = await auth()
-  const user = session?.user
-    ? { name: session.user.name, email: session.user.email, role: session.user.role }
-    : null
-
+// 서버에서 세션을 읽지 않는다(auth() 호출 시 모든 페이지가 동적 렌더링돼 캐시가 꺼짐).
+// 로그인 상태는 HeaderClient 가 브라우저에서 useSession 으로 가져온다.
+export function Header() {
   return (
     <header className="sticky top-0 z-[1200] bg-white border-b border-gray-100 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,7 +23,7 @@ export async function Header() {
           </Link>
 
           {/* 인터랙티브 영역 (nav + auth + mobile) — 클라이언트 */}
-          <HeaderClient user={user} />
+          <HeaderClient />
         </div>
       </div>
     </header>

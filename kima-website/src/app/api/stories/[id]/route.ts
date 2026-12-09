@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod/v4'
 import { attachmentSchema } from '@/schemas/attachment.schema'
+import { revalidateStories } from '@/lib/revalidatePublic'
 
 function isAdmin(role?: string) {
   return role === 'ADMIN' || role === 'OFFICER'
@@ -94,6 +95,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         ...(d.tags !== undefined ? { tags: d.tags } : {}),
       },
     })
+    revalidateStories()
     return NextResponse.json({ story })
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
@@ -138,6 +140,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     }
 
     await prisma.story.delete({ where: { id } })
+    revalidateStories()
     return NextResponse.json({ ok: true })
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)

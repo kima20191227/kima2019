@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { resourceSchema } from '@/schemas/resource.schema'
 import type { UserRole } from '@prisma/client'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 const ROLE_WEIGHT: Record<UserRole, number> = { MEMBER: 1, PREMIUM: 2, OFFICER: 3, ADMIN: 4 }
 
@@ -69,6 +70,7 @@ export async function PATCH(request: NextRequest, { params }: Context) {
       data: updateData,
       include: { category: { select: { id: true, name: true, slug: true } } },
     })
+    revalidateHome()
 
     return NextResponse.json({
       resource: {
@@ -104,6 +106,7 @@ export async function DELETE(_request: NextRequest, { params }: Context) {
     }
 
     await prisma.resource.delete({ where: { id } })
+    revalidateHome()
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: '자료 삭제 중 오류가 발생했습니다.' }, { status: 500 })

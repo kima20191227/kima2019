@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidateQna } from '@/lib/revalidatePublic'
 import { answerSchema } from '@/schemas/answer.schema'
 import type { UserRole } from '@prisma/client'
 
@@ -55,6 +56,7 @@ export async function POST(
         data: { status: 'ANSWERED' },
       }),
     ])
+    revalidateQna()
 
     return NextResponse.json({ answer }, { status: 201 })
   } catch {

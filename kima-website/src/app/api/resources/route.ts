@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { ministryResourceWhere } from '@/lib/resourceFilters'
 import { resourceSchema } from '@/schemas/resource.schema'
 import type { UserRole, AccessLevel, ResourceSection } from '@prisma/client'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 const VALID_SECTIONS = new Set<ResourceSection>(['KIMA', 'MINISTRY', 'PUBLIC'])
 
@@ -113,6 +114,7 @@ export async function POST(request: NextRequest) {
       },
       include: { category: { select: { id: true, name: true, slug: true } } },
     })
+    revalidateHome()
 
     return NextResponse.json({
       resource: {

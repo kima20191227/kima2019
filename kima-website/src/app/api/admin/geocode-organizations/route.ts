@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { geocodeAddress } from '@/lib/kakaoGeocoding'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 export async function POST() {
   try {
@@ -36,6 +37,7 @@ export async function POST() {
       await new Promise((r) => setTimeout(r, 1100))
     }
 
+    revalidateDirectory()
     return NextResponse.json(results)
   } catch {
     return NextResponse.json({ error: '처리 중 오류가 발생했습니다.' }, { status: 500 })

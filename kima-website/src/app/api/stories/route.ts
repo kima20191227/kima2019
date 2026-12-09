@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidateStories } from '@/lib/revalidatePublic'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod/v4'
@@ -159,9 +159,9 @@ export async function POST(request: NextRequest) {
         authorId:         session?.user?.id ?? null,
       },
     })
-    // 메인 페이지 캐시 즉시 무효화 (승인된 글만)
+    // 홈·스토리 목록 캐시 즉시 무효화 (승인된 글만)
     if (resolvedStatus === 'APPROVED') {
-      revalidatePath('/')
+      revalidateStories()
     }
 
     return NextResponse.json({ story }, { status: 201 })

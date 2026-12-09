@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 function whereClause(id: string) {
   const numeric = parseInt(id, 10)
@@ -39,6 +40,7 @@ export async function PATCH(
         ...(contactItems !== undefined ? { contactItems } : {}),
       },
     })
+    revalidateDirectory()
     return NextResponse.json({ ok: true, org })
   } catch {
     return NextResponse.json({ error: '저장에 실패했습니다.' }, { status: 500 })

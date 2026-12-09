@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase'
 import { prisma } from '@/lib/prisma'
 import { convertToWebP, isConvertibleImage } from '@/lib/imageConvert'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 const BUCKET = 'org-images'
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
@@ -73,6 +74,7 @@ export async function POST(
       where: whereClause(id),
       data: { image: imageUrl },
     })
+    revalidateDirectory()
   } catch {
     return NextResponse.json({ error: 'DB 저장 실패' }, { status: 500 })
   }

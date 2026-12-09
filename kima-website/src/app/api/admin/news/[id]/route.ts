@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { hasAdminMenu } from '@/lib/adminAccess'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod/v4'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 const patchSchema = z.object({
   isVisible: z.boolean(),
@@ -23,6 +24,7 @@ export async function PATCH(request: NextRequest, { params }: Ctx) {
   }
   try {
     const news = await prisma.news.update({ where: { id }, data: { isVisible: parsed.data.isVisible } })
+    revalidateHome()
     return NextResponse.json({ news })
   } catch {
     return NextResponse.json({ error: '뉴스 상태 변경 중 오류가 발생했습니다.' }, { status: 500 })
@@ -37,6 +39,7 @@ export async function DELETE(_req: NextRequest, { params }: Ctx) {
   const { id } = await params
   try {
     await prisma.news.delete({ where: { id } })
+    revalidateHome()
     return NextResponse.json({ ok: true })
   } catch {
     return NextResponse.json({ error: '뉴스 삭제 중 오류가 발생했습니다.' }, { status: 500 })

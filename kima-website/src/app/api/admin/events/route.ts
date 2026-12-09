@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod/v4'
+import { revalidateHome } from '@/lib/revalidatePublic'
 
 const EVENT_TYPE_VALUES = [
   'LISTENING_CALL', 'FORUM', 'EVENT', 'ZOOM_MEETING',
@@ -69,6 +70,7 @@ export async function POST(request: NextRequest) {
         maxAttendees: parsed.data.maxAttendees ?? null,
       },
     })
+    revalidateHome()
     return NextResponse.json({ event }, { status: 201 })
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)

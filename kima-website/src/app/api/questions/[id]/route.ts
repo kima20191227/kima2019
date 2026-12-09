@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { questionSchema } from '@/schemas/question.schema'
 import type { UserRole } from '@prisma/client'
+import { revalidateQna } from '@/lib/revalidatePublic'
 
 export async function GET(
   _request: NextRequest,
@@ -72,6 +73,7 @@ export async function PATCH(
         ...(parsed.data.attachments !== undefined && { attachments: parsed.data.attachments }),
       },
     })
+    revalidateQna()
 
     return NextResponse.json({ question: updated })
   } catch {
@@ -105,6 +107,7 @@ export async function DELETE(
 
     // Cascade delete via Prisma schema (Answer.onDelete: Cascade)
     await prisma.question.delete({ where: { id } })
+    revalidateQna()
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: '질문 삭제 중 오류가 발생했습니다.' }, { status: 500 })

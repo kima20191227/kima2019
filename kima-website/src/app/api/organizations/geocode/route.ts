@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { geocodeAddress } from '@/lib/kakaoGeocoding'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 // 최대 처리 건수 (Kakao 무료 일 30만 건 기준 여유 있음)
 const BATCH_LIMIT = 100
@@ -43,6 +44,7 @@ export async function POST(request: NextRequest) {
       await new Promise((r) => setTimeout(r, 200))
     }
 
+    revalidateDirectory()
     return NextResponse.json(results)
   } catch {
     return NextResponse.json({ error: '처리 중 오류가 발생했습니다.' }, { status: 500 })

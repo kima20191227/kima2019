@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { columnPostSchema } from '@/schemas/column-post.schema'
 import { sanitizeRichHtml } from '@/lib/sanitizeHtml'
 import type { UserRole } from '@prisma/client'
+import { revalidateStories } from '@/lib/revalidatePublic'
 
 const ROLE_WEIGHT: Record<UserRole, number> = { MEMBER: 1, PREMIUM: 2, OFFICER: 3, ADMIN: 4 }
 
@@ -64,6 +65,7 @@ export async function POST(request: NextRequest) {
         authorId: session.user.id,
       },
     })
+    revalidateStories()
 
     return NextResponse.json({ column }, { status: 201 })
   } catch {

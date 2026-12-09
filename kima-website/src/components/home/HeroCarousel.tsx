@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useSession } from 'next-auth/react'
 
 const SLIDES = [
   {
@@ -38,7 +39,10 @@ const SLIDES = [
   },
 ]
 
-export function HeroCarousel({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
+export function HeroCarousel() {
+  // 서버에서 세션을 읽으면 홈 캐시가 꺼지므로 브라우저에서 확인한다
+  const { status } = useSession()
+  const isLoggedIn = status === 'authenticated'
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
 

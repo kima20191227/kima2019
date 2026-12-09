@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { normalizeKoreanAddress } from '@/lib/normalizeKoreanAddress'
 import path from 'path'
 import fs from 'fs'
+import { revalidateDirectory } from '@/lib/revalidatePublic'
 
 // Province(full name) → center lat/lng for jitter
 const PROVINCE_LATLON: Record<string, [number, number]> = {
@@ -128,6 +129,7 @@ export async function POST(req: NextRequest) {
       created++
     }
 
+    revalidateDirectory()
     return NextResponse.json({ ok: true, created, skipped, total: dataRows.length })
   } catch (err) {
     console.error('[seed-members]', err)

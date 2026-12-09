@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { signOut } from 'next-auth/react'
+import { signOut, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { Badge } from '@/components/ui/Badge'
 
@@ -118,8 +118,14 @@ function PremiumModal({ onClose, onUpgrade }: { onClose: () => void; onUpgrade: 
   )
 }
 
-export function HeaderClient({ user }: { user: SessionUser | null }) {
+export function HeaderClient() {
   const router = useRouter()
+  const { data: session, status } = useSession()
+  const user: SessionUser | null = session?.user
+    ? { name: session.user.name, email: session.user.email, role: session.user.role }
+    : null
+  // 세션 확인 중에는 로그인/회원가입 링크가 잠깐 보였다 바뀌지 않도록 자리만 비워 둔다
+  const authLoading = status === 'loading'
   const [mobileOpen,     setMobileOpen]     = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
   const [profileOpen,    setProfileOpen]    = useState(false)
@@ -215,7 +221,9 @@ export function HeaderClient({ user }: { user: SessionUser | null }) {
 
       {/* Auth area */}
       <div className="flex items-center gap-3">
-        {user ? (
+        {authLoading ? (
+          <div className="h-9 w-28 sm:w-44" aria-hidden="true" />
+        ) : user ? (
           <div className="relative">
             <button type="button" onClick={() => setProfileOpen(!profileOpen)}
               className="flex items-center gap-2 text-sm text-gray-700 hover:text-[#1B3A6B] transition-colors">

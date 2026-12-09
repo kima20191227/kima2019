@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { hasAdminMenu } from '@/lib/adminAccess'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
+import { revalidateStories } from '@/lib/revalidatePublic'
 
 const patchSchema = z.object({
   isPublished: z.boolean(),
@@ -31,6 +32,7 @@ export async function PATCH(
       where: { id },
       data: { isPublished: parsed.data.isPublished },
     })
+    revalidateStories()
     return NextResponse.json({ column: updated })
   } catch {
     return NextResponse.json({ error: '칼럼 수정 중 오류가 발생했습니다.' }, { status: 500 })
@@ -47,6 +49,7 @@ export async function DELETE(
 
     const { id } = await params
     await prisma.columnPost.delete({ where: { id } })
+    revalidateStories()
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: '칼럼 삭제 중 오류가 발생했습니다.' }, { status: 500 })
