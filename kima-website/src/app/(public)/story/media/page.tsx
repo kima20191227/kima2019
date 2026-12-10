@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
 import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
+import { parseVideoUrl } from '@/lib/videoUtils'
 import { OfficerWriteButton } from '@/components/story/OfficerWriteButton'
 import { MediaCardActions } from '@/components/story/MediaCardActions'
 import type { Metadata } from 'next'
@@ -41,7 +42,11 @@ export default async function MediaPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => {
               const rawCover = event.thumbnail ?? event.images[0] ?? null
-              const cover = rawCover ? convertDriveUrl(rawCover, DRIVE_SIZE.thumb) : null
+              // 사진이 없고 영상만 올린 경우: 유튜브 썸네일로 대체(Vimeo·드라이브는 썸네일이 없어 재생 아이콘 표시)
+              const videoThumb = event.videoUrls
+                .map((u) => parseVideoUrl(u)?.thumbnailUrl)
+                .find((t) => !!t) ?? null
+              const cover = rawCover ? convertDriveUrl(rawCover, DRIVE_SIZE.thumb) : videoThumb
               const extraCount = event.images.length - 1
               return (
                 <div key={event.id} className="group relative">
@@ -68,7 +73,7 @@ export default async function MediaPage() {
                         </>
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-300 text-4xl">
-                          📷
+                          {event.videoUrls.length > 0 ? '▶️' : '📷'}
                         </div>
                       )}
                       {event.videoUrls.length > 0 && (
@@ -104,7 +109,7 @@ export default async function MediaPage() {
                         </div>
                       )}
                       <div className="mt-3 flex items-center gap-1 text-xs text-[#1B3A6B] font-medium group-hover:gap-2 transition-all">
-                        <span>사진 보기</span>
+                        <span>{event.images.length === 0 && event.videoUrls.length > 0 ? '영상 보기' : '사진 보기'}</span>
                         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
