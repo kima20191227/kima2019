@@ -12,7 +12,7 @@ const SLIDES = [
     image: '/images/hero/hero-forum5.webp',
     badge: '2026 제5회 KIMA 포럼',
     title: '전국 이주민 사역자가\n한 자리에',
-    desc: '이주민의 눈으로 본 이주민선교, 돌아봄과 내다봄. 전국 각지의 사역자들이 평택 광은기도원에 모였습니다.',
+    desc: '이주민의 눈으로 본 이주민선교, 돌아봄과 내다봄. 전국 각지의 사역자들이\n평택 광은기도원에 모였습니다.',
   },
   {
     id: 3,
@@ -104,7 +104,7 @@ export function HeroCarousel() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4 sm:mb-6 whitespace-pre-line drop-shadow-sm">
             {slide.title}
           </h1>
-          <p className="text-base sm:text-lg text-blue-100 leading-relaxed mb-7 sm:mb-10 max-w-xl drop-shadow-sm">
+          <p className="text-base sm:text-lg text-blue-100 leading-relaxed mb-7 sm:mb-10 max-w-xl drop-shadow-sm whitespace-pre-line">
             {slide.desc}
           </p>
 
