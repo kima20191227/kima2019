@@ -9,10 +9,10 @@ const SLIDES = [
   {
     id: 2,
     type: 'image' as const,
-    image: '/images/hero/hero-1.webp',
-    badge: '제4차 KIMA 포럼 2025',
+    image: '/images/hero/hero-forum5.webp',
+    badge: '2026 제5회 KIMA 포럼',
     title: '전국 이주민 사역자가\n한 자리에',
-    desc: '전국 각지의 이주민 선교 사역자들이 모여 소통하고 협력하며 이주민 선교의 미래를 함께 그립니다.',
+    desc: '이주민의 눈으로 본 이주민선교, 돌아봄과 내다봄. 전국 각지의 사역자들이 평택 광은기도원에 모였습니다.',
   },
   {
     id: 3,
