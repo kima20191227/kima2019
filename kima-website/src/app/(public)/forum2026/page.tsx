@@ -63,8 +63,8 @@ const PAGE_NAV = [
   { href: '#payment', label: '입금 안내' },
   { href: '#missionfund', label: '미션펀드 후원' },
   { href: '#survey', label: '피드백 설문' },
+  { href: '#materials', label: '포럼 자료' },
   { href: '/forum2026/book', label: '책자 보기' },
-  { href: '/forum2026/lecture', label: '자료실' },
 ]
 
 export default async function Forum2026Page() {
@@ -258,6 +258,20 @@ export default async function Forum2026Page() {
             </a>
             <p className="text-xs text-gray-400 break-all">{FORUM_MISSIONFUND_URL}</p>
           </div>
+        </section>
+
+        <section id="materials" className="scroll-mt-4 bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <h2 className="text-lg font-bold text-[#1B3A6B]">포럼 발표 자료·영상</h2>
+          <p className="mt-2 text-sm text-gray-600 leading-relaxed break-keep">
+            12월 8일(화)~10일(목) 포럼의 특강·발제 자료와 강사 소개·축사·스케치 영상을
+            일정표 순서대로 모았습니다. 로그인한 회원은 온라인으로 보고 내려받을 수 있습니다.
+          </p>
+          <Link
+            href="/forum2026/lecture"
+            className="mt-4 inline-flex items-center justify-center px-6 py-3 rounded-lg bg-[#1B3A6B] text-white text-sm font-semibold hover:bg-[#142d54] transition-colors"
+          >
+            {session?.user ? '자료실 바로가기' : '로그인하고 자료 보기'}
+          </Link>
         </section>
 
         <section id="survey" className="scroll-mt-4 bg-white rounded-xl border border-gray-100 shadow-sm p-6">

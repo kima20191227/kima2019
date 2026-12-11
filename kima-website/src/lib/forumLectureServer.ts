@@ -20,7 +20,7 @@ export async function getLecture(slug: string): Promise<Lecture | null> {
   }
 }
 
-/** 올라온 자료 전체 (order 큰 순 → 최근 등록 순) */
+/** 올라온 자료 전체 (order 큰 순 → 최근 등록 순). 일정별로 묶는 건 호출하는 쪽에서 한다. */
 export async function listLectures(): Promise<Lecture[]> {
   const { data, error } = await createAdminClient().storage.from(LECTURE_BUCKET).list('', { limit: 200 })
   if (error || !data) return []

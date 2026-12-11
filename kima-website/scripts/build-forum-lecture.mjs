@@ -52,7 +52,7 @@ if (ext === '.pptx') {
 run('pdftoppm', ['-jpeg', '-jpegopt', 'quality=85', '-scale-to-x', '1600', '-scale-to-y', '-1', pdfPath, path.join(out, 'tmp')])
 const pages = (await readdir(out)).filter((f) => /^tmp-\d+\.jpg$/.test(f)).sort()
 for (const f of pages) {
-  const n = f.match(/^tmp-(\d+)\.jpg$/)[1]
+  const n = f.match(/^tmp-(\d+)\.jpg$/)[1].padStart(2, '0') // 10쪽 미만이면 tmp-1.jpg 로 나온다
   await rename(path.join(out, f), path.join(out, `s${n}.jpg`))
 }
 

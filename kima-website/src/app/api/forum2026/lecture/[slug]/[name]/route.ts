@@ -5,6 +5,7 @@ import { LECTURE_BUCKET, LECTURE_FILE_NAME_PATTERN, LECTURE_SLUG_PATTERN } from 
 import { getLecture } from '@/lib/forumLectureServer'
 
 // 로그인 회원 전용: 비공개 버킷의 슬라이드·자료를 60초짜리 서명 주소로 넘겨준다.
+// (영상은 재생 중 다시 읽을 수 있도록 1시간)
 // (public/ 에 두면 주소만 알면 누구나 열리므로 쓰지 않는다)
 export async function GET(
   _req: NextRequest,
@@ -31,7 +32,7 @@ export async function GET(
 
     const { data, error } = await createAdminClient()
       .storage.from(LECTURE_BUCKET)
-      .createSignedUrl(`${slug}/${name}`, 60, downloadAs ? { download: downloadAs } : undefined)
+      .createSignedUrl(`${slug}/${name}`, name === 'video.mp4' ? 3600 : 60, downloadAs ? { download: downloadAs } : undefined)
 
     if (error || !data?.signedUrl) {
       return NextResponse.json({ error: '파일을 찾을 수 없습니다.' }, { status: 404 })

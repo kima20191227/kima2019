@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth'
 import { LectureViewer } from '@/components/forum2026/LectureViewer'
 import { FORUM_INFO } from '@/lib/forum2026'
 import { lectureFileUrl, lecturePageUrl } from '@/lib/forumLecture'
+import { FORUM_DAYS, forumSessionById } from '@/lib/forumSchedule'
 import { getLecture } from '@/lib/forumLectureServer'
 
 export const dynamic = 'force-dynamic'
@@ -31,6 +32,10 @@ export default async function ForumLecturePage({ params }: Props) {
   const lecture = await getLecture(slug)
   if (!lecture) notFound()
 
+  const session_ = forumSessionById(lecture.session)
+  const dayLabel = FORUM_DAYS.find((d) => d.day === lecture.day)?.label
+  const when = [dayLabel, session_ && `${session_.time} ${session_.title}`].filter(Boolean).join(' · ')
+
   return (
     <div className="min-h-screen bg-[#F8F9FA]">
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-5">
@@ -39,13 +44,27 @@ export default async function ForumLecturePage({ params }: Props) {
         </Link>
 
         <header>
-          <p className="text-sm font-semibold text-[#C8922A]">{FORUM_INFO.title} 자료 · 회원 전용</p>
+          <p className="text-sm font-semibold text-[#C8922A]">{when || `${FORUM_INFO.title} 자료 · 회원 전용`}</p>
           <h1 className="mt-1 text-2xl font-bold text-[#1B3A6B] break-keep">{lecture.title}</h1>
           {lecture.subtitle && <p className="mt-1 text-sm text-gray-600 break-keep">{lecture.subtitle}</p>}
           {lecture.speaker && <p className="mt-1 text-sm text-gray-500">{lecture.speaker}</p>}
         </header>
 
-        <LectureViewer slug={lecture.slug} slideCount={lecture.slideCount} />
+        {lecture.hasVideo && (
+          <section className="space-y-2">
+            {lecture.videoLabel && <h2 className="text-sm font-semibold text-[#1B3A6B]">{lecture.videoLabel}</h2>}
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={lectureFileUrl(lecture.slug, 'poster.jpg')}
+              src={lectureFileUrl(lecture.slug, 'video.mp4')}
+              className="w-full aspect-video rounded-xl bg-black"
+            />
+          </section>
+        )}
+
+        {lecture.slideCount > 0 && <LectureViewer slug={lecture.slug} slideCount={lecture.slideCount} />}
 
         {lecture.downloads.length > 0 && (
           <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
