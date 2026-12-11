@@ -7,6 +7,7 @@ import { CounterSection } from '@/components/home/CounterSection'
 import { prisma } from '@/lib/prisma'
 import { convertDriveUrl, DRIVE_SIZE } from '@/lib/utils'
 import { ensureDbOrDynamic } from '@/lib/prerenderGuard'
+import { grantData, daysLeft, effectiveStatus, formatKoreanDate, todayKst } from '@/lib/grants'
 
 export const revalidate = 300
 
@@ -30,6 +31,11 @@ function getStoryThumb(story: {
 
 export default async function HomePage() {
   await ensureDbOrDynamic()
+  const today = todayKst()
+  const openGrants = grantData.grants
+    .filter((g) => effectiveStatus(g, today) === 'open')
+    .sort((a, b) => (a.deadline ?? '9999-12-31').localeCompare(b.deadline ?? '9999-12-31'))
+    .slice(0, 3)
   const [
     storyRows, statRows,
     columnStories,
@@ -320,7 +326,7 @@ export default async function HomePage() {
                   </Link>
                 </div>
               </div>
-              <div className="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-100 overflow-hidden">
+              <div className="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-100 overflow-hidden">
                 {recentNews.length > 0 ? recentNews.map((news) => (
                   <a
                     key={news.id}
@@ -347,6 +353,46 @@ export default async function HomePage() {
                 )) : (
                   <div className="px-4 py-10 text-center text-sm text-gray-400">등록된 뉴스가 없습니다.</div>
                 )}
+              </div>
+
+              {/* 공모사업 — 접수 중인 것을 마감 임박순으로 */}
+              <div className="mt-6 flex-1 flex flex-col">
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1 h-6 rounded-full bg-[#C8922A] inline-block" />
+                    <h2 className="text-xl font-bold text-[#1B3A6B]">공모사업</h2>
+                  </div>
+                  <Link href="/grants" className="text-sm text-[#1B3A6B] font-medium hover:underline">
+                    더 보기 →
+                  </Link>
+                </div>
+                <div className="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-100 overflow-hidden">
+                  {openGrants.length > 0 ? openGrants.map((g) => {
+                    const left = daysLeft(g.deadline, today)
+                    return (
+                      <Link key={g.id} href="/grants" className="flex items-start gap-3 px-4 py-3.5 hover:bg-blue-50 transition-colors group">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm text-gray-800 group-hover:text-[#1B3A6B] line-clamp-2 leading-snug transition-colors">
+                            {g.title}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span className="text-xs text-[#C8922A] font-medium truncate">{g.organizer}</span>
+                            <span className="text-xs text-gray-400 shrink-0">
+                              {g.deadline ? `~${formatKoreanDate(g.deadline)}` : (g.deadlineNote ?? '상시')}
+                            </span>
+                          </div>
+                        </div>
+                        {left !== null && (
+                          <span className={`shrink-0 mt-0.5 rounded-full px-2 py-0.5 text-xs font-semibold ${left <= 7 ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-[#1B3A6B]'}`}>
+                            {left === 0 ? 'D-DAY' : `D-${left}`}
+                          </span>
+                        )}
+                      </Link>
+                    )
+                  }) : (
+                    <div className="px-4 py-10 text-center text-sm text-gray-400">접수 중인 공모사업이 없습니다.</div>
+                  )}
+                </div>
               </div>
             </div>
 
